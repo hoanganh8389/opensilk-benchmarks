@@ -1,0 +1,86 @@
+# OpenSilk Benchmarks
+
+**English** · [Tiếng Việt](README.vi.md)
+
+<!-- opensilk:value:start -->
+> **Stop wasting AI tokens rebuilding the same business infrastructure.**
+>
+> Every time we vibe-code a business application, AI tends to rebuild master data, document workflows, permissions, database structures and integrations. What if most of that foundation was already available?
+>
+> - Start with 90% of the common foundation ready.
+> - Reduce AI token consumption by up to 90%.
+> - Focus AI on your unique business logic.
+> - Own your code and your data.
+>
+> <sub>The 90% figures are design targets, not measured results. Actual results depend on scope and implementation. Proof: [opensilk-benchmarks](https://github.com/hoanganh8389/opensilk-benchmarks).</sub>
+<!-- opensilk:value:end -->
+
+### AI coding token benchmark: the same business app, built from scratch and on OpenSilk.
+
+OpenSilk sets a target of up to 90% fewer AI tokens when a coding agent builds business applications on a shared foundation. This repo exists to test that target in the open: same requirement, same model, same acceptance checks, two starting points. Every run is published, including the ones that do not flatter us.
+
+**Current status: no runs published yet.** See [BENCHMARKS.md](BENCHMARKS.md).
+
+## How a benchmark works
+
+| | `baseline` arm | `opensilk` arm |
+| --- | --- | --- |
+| Start | empty project | empty project + the matching OpenSilk kit and its skill |
+| Prompt | `tasks/<task>/PROMPT.md` | the same, plus one line pointing at the kit |
+| Done when | `acceptance.mjs` passes | `acceptance.mjs` passes |
+| Measured | tokens by class, wall time, tool calls, interventions | same |
+
+At least 5 passing runs per arm before a reduction is stated; medians, not best runs. Full rules: [METHODOLOGY.md](METHODOLOGY.md).
+
+## Reduce Claude Code token usage — measured, not promised
+
+```bash
+git clone https://github.com/hoanganh8389/opensilk-benchmarks.git && cd opensilk-benchmarks
+npm test                                                      # tools and acceptance checks test themselves
+node tools/tokens.mjs --latest ~/.claude/projects/<project>   # token totals of your latest Claude Code session
+npm run report                                                # regenerate BENCHMARKS.md from results/
+```
+
+`tools/tokens.mjs` reads Claude Code transcripts (subagents included, each API response counted once) and prints input, output, cache-write and cache-read tokens. It is useful on its own: run it on your own sessions to see where tokens go.
+
+## Tasks
+
+| Task | What the agent builds | Kit | Status |
+| --- | --- | --- | --- |
+| [crm-contacts](tasks/crm-contacts/TASK.md) | one id per person, merge, append-only touch log, search, over a fixed HTTP contract | [opensilk-crm-kit](https://github.com/hoanganh8389/opensilk-crm-kit) | ready, 10 acceptance checks |
+| [pos-to-ledger](tasks/pos-to-ledger/TASK.md) | POS sales posted once to a balanced double-entry ledger, refunds by reversal | [opensilk-accounting-kit](https://github.com/hoanganh8389/opensilk-accounting-kit) | draft |
+
+## Run one
+
+Step by step: [docs/RUNNING.md](docs/RUNNING.md). Results go in `results/<task>/<arm>-<n>.json` ([schema](results/schema.json)).
+
+## Try this prompt
+
+```text
+Read README.md, METHODOLOGY.md and tasks/crm-contacts/TASK.md in opensilk-benchmarks.
+Help me run one baseline and one opensilk run of crm-contacts following docs/RUNNING.md.
+Do not change the task, prompt or acceptance checks. Record results with tools/tokens.mjs output only.
+```
+
+<!-- opensilk:ecosystem:start -->
+## OpenSilk ecosystem
+
+| Repo | Role |
+| --- | --- |
+| [opensilk-skills](https://github.com/hoanganh8389/opensilk-skills) | Agent Skills catalog and Claude Code plugin marketplace |
+| **opensilk-benchmarks** (this repo) | Proof: reproducible token and cost benchmarks |
+| [opensilk-growth](https://github.com/hoanganh8389/opensilk-growth) | Distribution: value statement, keywords, SEO audit |
+| [opensilk-agent-kit](https://github.com/hoanganh8389/opensilk-agent-kit) | Start here: skills + pinned core + `plan/fetch/verify` tool |
+| [opensilk-erp-kit](https://github.com/hoanganh8389/opensilk-erp-kit) | ERP: sales, purchasing, inventory, accounting, customers |
+| [opensilk-accounting-kit](https://github.com/hoanganh8389/opensilk-accounting-kit) | Accounting software, or post any app to a real ledger |
+| [opensilk-crm-kit](https://github.com/hoanganh8389/opensilk-crm-kit) | CRM: one contact_id across channels, inbox |
+| [open-silk](https://github.com/hoanganh8389/open-silk) | Core runtime `@bizcity/*`: master data, documents, sync |
+| [open-ketoan](https://github.com/hoanganh8389/open-ketoan) | Accounting engine (Vietnam, double-entry ledger) |
+| [open-cake](https://github.com/hoanganh8389/open-cake) | Customer framework (web CRM) |
+
+_Build less infrastructure. Build more business. Own your code. Own your data._
+<!-- opensilk:ecosystem:end -->
+
+## License
+
+[MIT](LICENSE).

@@ -1,0 +1,86 @@
+# OpenSilk Benchmarks
+
+[English](README.md) · **Tiếng Việt**
+
+<!-- opensilk:value:start -->
+> **Đừng đốt token AI để xây lại cùng một hạ tầng doanh nghiệp.**
+>
+> Mỗi lần vibe-code một ứng dụng doanh nghiệp, AI lại dựng lại dữ liệu gốc, luồng chứng từ, phân quyền, cấu trúc cơ sở dữ liệu và tích hợp. Nếu phần lớn nền móng đó đã có sẵn thì sao?
+>
+> - Bắt đầu với 90% nền móng chung đã sẵn.
+> - Giảm tới 90% token AI tiêu thụ.
+> - Dồn AI vào nghiệp vụ riêng của bạn.
+> - Làm chủ mã nguồn và dữ liệu.
+>
+> <sub>Các con số 90% là mục tiêu thiết kế, chưa phải kết quả đo. Bằng chứng: [opensilk-benchmarks](https://github.com/hoanganh8389/opensilk-benchmarks).</sub>
+<!-- opensilk:value:end -->
+
+### Benchmark token cho AI coding: cùng một ứng dụng doanh nghiệp, làm từ đầu và làm trên OpenSilk.
+
+OpenSilk đặt mục tiêu giảm tới 90% token AI khi coding agent làm ứng dụng doanh nghiệp trên một nền móng dùng chung. Repo này tồn tại để kiểm mục tiêu đó công khai: cùng yêu cầu, cùng model, cùng bộ kiểm nghiệm thu, hai điểm xuất phát. Mọi lượt chạy đều công bố, kể cả lượt không đẹp cho chúng tôi.
+
+**Hiện trạng: chưa công bố lượt chạy nào.** Xem [BENCHMARKS.md](BENCHMARKS.md).
+
+## Một benchmark vận hành thế nào
+
+| | Nhánh `baseline` | Nhánh `opensilk` |
+| --- | --- | --- |
+| Xuất phát | dự án trống | dự án trống + kit OpenSilk tương ứng và skill của nó |
+| Prompt | `tasks/<task>/PROMPT.md` | như trên, thêm một dòng chỉ tới kit |
+| Xong khi | `acceptance.mjs` qua | `acceptance.mjs` qua |
+| Đo | token theo loại, thời gian, số lần gọi công cụ, số lần người can thiệp | như trên |
+
+Cần ít nhất 5 lượt qua nghiệm thu mỗi nhánh mới được nêu mức giảm; dùng trung vị, không dùng lượt đẹp nhất. Quy tắc đầy đủ: [METHODOLOGY.md](METHODOLOGY.md).
+
+## Giảm token Claude Code — đo được, không hứa suông
+
+```bash
+git clone https://github.com/hoanganh8389/opensilk-benchmarks.git && cd opensilk-benchmarks
+npm test                                                      # công cụ và bộ nghiệm thu tự kiểm
+node tools/tokens.mjs --latest ~/.claude/projects/<project>   # tổng token phiên Claude Code mới nhất của bạn
+npm run report                                                # sinh lại BENCHMARKS.md từ results/
+```
+
+`tools/tokens.mjs` đọc transcript Claude Code (gồm cả subagent, mỗi phản hồi API đếm một lần) và in token đầu vào, đầu ra, ghi cache, đọc cache. Dùng riêng cũng có ích: chạy trên phiên của bạn để thấy token đi đâu.
+
+## Đề bài
+
+| Đề bài | Agent làm gì | Kit | Trạng thái |
+| --- | --- | --- | --- |
+| [crm-contacts](tasks/crm-contacts/TASK.md) | một mã cho mỗi người, gộp trùng, nhật ký tiếp xúc chỉ ghi thêm, tìm kiếm, theo hợp đồng HTTP cố định | [opensilk-crm-kit](https://github.com/hoanganh8389/opensilk-crm-kit) | sẵn sàng, 10 phép kiểm |
+| [pos-to-ledger](tasks/pos-to-ledger/TASK.md) | đơn POS ghi sổ kép cân, đúng một lần, trả hàng bằng chứng từ đảo | [opensilk-accounting-kit](https://github.com/hoanganh8389/opensilk-accounting-kit) | bản nháp |
+
+## Chạy một lượt
+
+Từng bước: [docs/RUNNING.md](docs/RUNNING.md). Kết quả ghi vào `results/<task>/<arm>-<n>.json` ([schema](results/schema.json)).
+
+## Thử prompt này
+
+```text
+Read README.md, METHODOLOGY.md and tasks/crm-contacts/TASK.md in opensilk-benchmarks.
+Help me run one baseline and one opensilk run of crm-contacts following docs/RUNNING.md.
+Do not change the task, prompt or acceptance checks. Record results with tools/tokens.mjs output only.
+```
+
+<!-- opensilk:ecosystem:start -->
+## Hệ sinh thái OpenSilk
+
+| Repo | Vai trò |
+| --- | --- |
+| [opensilk-skills](https://github.com/hoanganh8389/opensilk-skills) | Danh mục Agent Skills và plugin marketplace cho Claude Code |
+| **opensilk-benchmarks** (repo này) | Bằng chứng: benchmark token và chi phí tái lập được |
+| [opensilk-growth](https://github.com/hoanganh8389/opensilk-growth) | Phân phối: tuyên bố giá trị, từ khoá, audit SEO |
+| [opensilk-agent-kit](https://github.com/hoanganh8389/opensilk-agent-kit) | Bắt đầu ở đây: skill + lõi ghim + công cụ `plan/fetch/verify` |
+| [opensilk-erp-kit](https://github.com/hoanganh8389/opensilk-erp-kit) | ERP: bán hàng, mua hàng, kho, kế toán, khách hàng |
+| [opensilk-accounting-kit](https://github.com/hoanganh8389/opensilk-accounting-kit) | Phần mềm kế toán, hoặc ghi sổ mọi ứng dụng vào sổ cái thật |
+| [opensilk-crm-kit](https://github.com/hoanganh8389/opensilk-crm-kit) | CRM: một contact_id xuyên kênh, hộp thư |
+| [open-silk](https://github.com/hoanganh8389/open-silk) | Lõi `@bizcity/*`: dữ liệu gốc, chứng từ, đồng bộ |
+| [open-ketoan](https://github.com/hoanganh8389/open-ketoan) | Lõi kế toán (Việt Nam, sổ kép) |
+| [open-cake](https://github.com/hoanganh8389/open-cake) | Khung khách hàng (CRM web) |
+
+_Bớt xây hạ tầng. Xây thêm nghiệp vụ. Làm chủ mã nguồn. Làm chủ dữ liệu._
+<!-- opensilk:ecosystem:end -->
+
+## Giấy phép
+
+[MIT](LICENSE).

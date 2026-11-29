@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "OpenSilk benchmark run",
+  "type": "object",
+  "required": ["task", "arm", "run", "date", "model", "agent", "acceptance", "tokens"],
+  "properties": {
+    "task": { "type": "string", "examples": ["crm-contacts"] },
+    "arm": { "enum": ["baseline", "opensilk"] },
+    "run": { "type": "integer", "minimum": 1 },
+    "date": { "type": "string", "format": "date" },
+    "model": { "type": "string", "examples": ["claude-sonnet-5-5"] },
+    "agent": {
+      "type": "object",
+      "required": ["name"],
+      "properties": { "name": { "type": "string" }, "version": { "type": "string" }, "effort": { "type": "string" } }
+    },
+    "kit": {
+      "type": "object",
+      "description": "opensilk arm only",
+      "properties": { "repo": { "type": "string" }, "commit": { "type": "string" } }
+    },
+    "acceptance": {
+      "type": "object",
+      "required": ["passed"],
+      "properties": { "passed": { "type": "boolean" }, "checks": { "type": "integer" }, "failed": { "type": "array" } }
+    },
+    "tokens": { "type": "object", "description": "verbatim output of tools/tokens.mjs --json", "required": ["total_tokens"] },
+    "humanInterventions": { "type": "integer", "minimum": 0 },
+    "notes": { "type": "string" }
+  }
+}
