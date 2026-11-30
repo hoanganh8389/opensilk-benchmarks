@@ -7,17 +7,16 @@
 >
 > Every time we vibe-code a business application, AI tends to rebuild master data, document workflows, permissions, database structures and integrations. What if most of that foundation was already available?
 >
-> - Start with 90% of the common foundation ready.
-> - Reduce AI token consumption by up to 90%.
+> - Build business software with 90% of the work already done. Just add your business document.
 > - Focus AI on your unique business logic.
 > - Own your code and your data.
 >
-> <sub>The 90% figures are design targets, not measured results. Actual results depend on scope and implementation. Proof: [opensilk-benchmarks](https://github.com/hoanganh8389/opensilk-benchmarks).</sub>
+> <sub>The 90% figure is a design target, not a measured result. Actual results depend on scope and implementation. Proof: [opensilk-benchmarks](https://github.com/hoanganh8389/opensilk-benchmarks).</sub>
 <!-- opensilk:value:end -->
 
 ### AI coding token benchmark: the same business app, built from scratch and on OpenSilk.
 
-OpenSilk sets a target of up to 90% fewer AI tokens when a coding agent builds business applications on a shared foundation. This repo exists to test that target in the open: same requirement, same model, same acceptance checks, two starting points. Every run is published, including the ones that do not flatter us.
+OpenSilk sets a target: build business software with 90% of the work already done, so a coding agent only adds the business document and its rules. This repo exists to test that target in the open, measuring time, tokens, cost and acceptance tests: same requirement, same model, same acceptance checks, two starting points. Every run is published, including the ones that do not flatter us.
 
 **Current status: no runs published yet.** See [BENCHMARKS.md](BENCHMARKS.md).
 

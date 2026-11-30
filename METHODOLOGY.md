@@ -45,4 +45,4 @@ Code quality beyond the acceptance checks, long-term maintenance cost, and tasks
 
 ## Relation to the 90% target
 
-OpenSilk states "up to 90% fewer tokens" as a **design target**. This repo exists to test it. If medians come in lower, OpenSilk material quotes the measured median per task instead, with a link to the runs.
+OpenSilk states "90% of the work already done" as a **design target**; tokens, time and cost are how this repo measures it. This repo exists to test it. If medians come in lower, OpenSilk material quotes the measured median per task instead, with a link to the runs.

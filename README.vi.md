@@ -7,17 +7,16 @@
 >
 > Mỗi lần vibe-code một ứng dụng doanh nghiệp, AI lại dựng lại dữ liệu gốc, luồng chứng từ, phân quyền, cấu trúc cơ sở dữ liệu và tích hợp. Nếu phần lớn nền móng đó đã có sẵn thì sao?
 >
-> - Bắt đầu với 90% nền móng chung đã sẵn.
-> - Giảm tới 90% token AI tiêu thụ.
+> - Viết phần mềm doanh nghiệp với 90% công việc đã hoàn tất, chỉ cần bổ sung thêm tài liệu nghiệp vụ.
 > - Dồn AI vào nghiệp vụ riêng của bạn.
 > - Làm chủ mã nguồn và dữ liệu.
 >
-> <sub>Các con số 90% là mục tiêu thiết kế, chưa phải kết quả đo. Bằng chứng: [opensilk-benchmarks](https://github.com/hoanganh8389/opensilk-benchmarks).</sub>
+> <sub>Con số 90% là mục tiêu thiết kế, chưa phải kết quả đo. Bằng chứng: [opensilk-benchmarks](https://github.com/hoanganh8389/opensilk-benchmarks).</sub>
 <!-- opensilk:value:end -->
 
 ### Benchmark token cho AI coding: cùng một ứng dụng doanh nghiệp, làm từ đầu và làm trên OpenSilk.
 
-OpenSilk đặt mục tiêu giảm tới 90% token AI khi coding agent làm ứng dụng doanh nghiệp trên một nền móng dùng chung. Repo này tồn tại để kiểm mục tiêu đó công khai: cùng yêu cầu, cùng model, cùng bộ kiểm nghiệm thu, hai điểm xuất phát. Mọi lượt chạy đều công bố, kể cả lượt không đẹp cho chúng tôi.
+OpenSilk đặt mục tiêu: viết phần mềm doanh nghiệp với 90% công việc đã hoàn tất, coding agent chỉ bổ sung tài liệu nghiệp vụ và quy tắc riêng. Repo này tồn tại để kiểm mục tiêu đó công khai, đo thời gian, token, chi phí và bài nghiệm thu: cùng yêu cầu, cùng model, cùng bộ kiểm nghiệm thu, hai điểm xuất phát. Mọi lượt chạy đều công bố, kể cả lượt không đẹp cho chúng tôi.
 
 **Hiện trạng: chưa công bố lượt chạy nào.** Xem [BENCHMARKS.md](BENCHMARKS.md).
 
