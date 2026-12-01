@@ -7,7 +7,7 @@
 >
 > Every time we vibe-code a business application, AI tends to rebuild master data, document workflows, permissions, database structures and integrations. What if most of that foundation was already available?
 >
-> - Build business software with 90% of the work already done. Just add your business document.
+> - Start with 90% done. Just add your business document.
 > - Focus AI on your unique business logic.
 > - Own your code and your data.
 >
@@ -16,7 +16,7 @@
 
 ### AI coding token benchmark: the same business app, built from scratch and on OpenSilk.
 
-OpenSilk sets a target: build business software with 90% of the work already done, so a coding agent only adds the business document and its rules. This repo exists to test that target in the open, measuring time, tokens, cost and acceptance tests: same requirement, same model, same acceptance checks, two starting points. Every run is published, including the ones that do not flatter us.
+OpenSilk sets a target: start with 90% done, so a coding agent only adds the business document and its rules. This repo exists to test that target in the open, measuring time, tokens, cost and acceptance tests: same requirement, same model, same acceptance checks, two starting points. Every run is published, including the ones that do not flatter us.
 
 **Current status: no runs published yet.** See [BENCHMARKS.md](BENCHMARKS.md).
 
@@ -90,7 +90,7 @@ _Build less infrastructure. Build more business. Own your code. Own your data._
 
 ## [Clone Everything](https://github.com/hoanganh8389/clone-everything)
 
-**Build business software with 90% of the work already done.**
+**Start with 90% done.**
 
 One Business Document. One App. 10 Minutes.
 
