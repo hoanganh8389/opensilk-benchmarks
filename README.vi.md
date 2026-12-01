@@ -7,7 +7,7 @@
 >
 > Mỗi lần vibe-code một ứng dụng doanh nghiệp, AI lại dựng lại dữ liệu gốc, luồng chứng từ, phân quyền, cấu trúc cơ sở dữ liệu và tích hợp. Nếu phần lớn nền móng đó đã có sẵn thì sao?
 >
-> - Viết phần mềm doanh nghiệp với 90% công việc đã hoàn tất, chỉ cần bổ sung thêm tài liệu nghiệp vụ.
+> - Bắt đầu với 90% đã hoàn tất, chỉ cần bổ sung thêm tài liệu nghiệp vụ.
 > - Dồn AI vào nghiệp vụ riêng của bạn.
 > - Làm chủ mã nguồn và dữ liệu.
 >
@@ -16,7 +16,7 @@
 
 ### Benchmark token cho AI coding: cùng một ứng dụng doanh nghiệp, làm từ đầu và làm trên OpenSilk.
 
-OpenSilk đặt mục tiêu: viết phần mềm doanh nghiệp với 90% công việc đã hoàn tất, coding agent chỉ bổ sung tài liệu nghiệp vụ và quy tắc riêng. Repo này tồn tại để kiểm mục tiêu đó công khai, đo thời gian, token, chi phí và bài nghiệm thu: cùng yêu cầu, cùng model, cùng bộ kiểm nghiệm thu, hai điểm xuất phát. Mọi lượt chạy đều công bố, kể cả lượt không đẹp cho chúng tôi.
+OpenSilk đặt mục tiêu: bắt đầu với 90% đã hoàn tất, coding agent chỉ bổ sung tài liệu nghiệp vụ và quy tắc riêng. Repo này tồn tại để kiểm mục tiêu đó công khai, đo thời gian, token, chi phí và bài nghiệm thu: cùng yêu cầu, cùng model, cùng bộ kiểm nghiệm thu, hai điểm xuất phát. Mọi lượt chạy đều công bố, kể cả lượt không đẹp cho chúng tôi.
 
 **Hiện trạng: chưa công bố lượt chạy nào.** Xem [BENCHMARKS.md](BENCHMARKS.md).
 
@@ -90,7 +90,7 @@ _Bớt xây hạ tầng. Xây thêm nghiệp vụ. Làm chủ mã nguồn. Làm 
 
 ## [Clone Everything](https://github.com/hoanganh8389/clone-everything)
 
-**Viết phần mềm với 90% công việc đã hoàn thành.**
+**Bắt đầu với 90% đã hoàn tất.**
 
 Một tài liệu nghiệp vụ. Một ứng dụng. 10 phút.
 
