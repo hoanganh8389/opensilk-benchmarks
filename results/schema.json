@@ -1,31 +1,233 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "OpenSilk benchmark run",
+  "title": "OpenSilk benchmark run (SilkBench receipt)",
   "type": "object",
-  "required": ["task", "arm", "run", "date", "model", "agent", "acceptance", "tokens"],
+  "required": [
+    "task",
+    "arm",
+    "run",
+    "date",
+    "model",
+    "agent",
+    "acceptance",
+    "tokens"
+  ],
   "properties": {
-    "task": { "type": "string", "examples": ["crm-contacts"] },
-    "arm": { "enum": ["baseline", "opensilk"] },
-    "run": { "type": "integer", "minimum": 1 },
-    "date": { "type": "string", "format": "date" },
-    "model": { "type": "string", "examples": ["claude-sonnet-5-5"] },
+    "task": {
+      "type": "string",
+      "examples": [
+        "crm-contacts"
+      ]
+    },
+    "arm": {
+      "enum": [
+        "baseline",
+        "opensilk-core",
+        "opensilk",
+        "discovery"
+      ],
+      "description": "SilkBench cohort: baseline = A, opensilk-core = B, opensilk = C, discovery = D"
+    },
+    "run": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "date": {
+      "type": "string",
+      "format": "date"
+    },
+    "model": {
+      "type": "string",
+      "examples": [
+        "claude-sonnet-5-5"
+      ]
+    },
     "agent": {
       "type": "object",
-      "required": ["name"],
-      "properties": { "name": { "type": "string" }, "version": { "type": "string" }, "effort": { "type": "string" } }
+      "required": [
+        "name"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        },
+        "effort": {
+          "type": "string"
+        }
+      }
     },
     "kit": {
       "type": "object",
       "description": "opensilk arm only",
-      "properties": { "repo": { "type": "string" }, "commit": { "type": "string" } }
+      "properties": {
+        "repo": {
+          "type": "string"
+        },
+        "commit": {
+          "type": "string"
+        }
+      }
     },
     "acceptance": {
       "type": "object",
-      "required": ["passed"],
-      "properties": { "passed": { "type": "boolean" }, "checks": { "type": "integer" }, "failed": { "type": "array" } }
+      "required": [
+        "passed"
+      ],
+      "properties": {
+        "passed": {
+          "type": "boolean"
+        },
+        "checks": {
+          "type": "integer"
+        },
+        "failed": {
+          "type": "array"
+        }
+      }
     },
-    "tokens": { "type": "object", "description": "verbatim output of tools/tokens.mjs --json", "required": ["total_tokens"] },
-    "humanInterventions": { "type": "integer", "minimum": 0 },
-    "notes": { "type": "string" }
+    "tokens": {
+      "type": "object",
+      "description": "verbatim output of tools/tokens.mjs --json",
+      "required": [
+        "total_tokens"
+      ]
+    },
+    "humanInterventions": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "notes": {
+      "type": "string"
+    },
+    "schema_version": {
+      "type": "integer",
+      "enum": [
+        1,
+        2
+      ],
+      "description": "2 = SilkBench receipt fields present"
+    },
+    "run_id": {
+      "type": "string"
+    },
+    "workload_id": {
+      "type": "string",
+      "examples": [
+        "B01"
+      ]
+    },
+    "workload_version": {
+      "type": "string"
+    },
+    "tier": {
+      "enum": [
+        "T0",
+        "T1",
+        "T2",
+        "T3",
+        "T4"
+      ]
+    },
+    "cache_mode": {
+      "enum": [
+        "cold",
+        "warm"
+      ]
+    },
+    "environment_profile": {
+      "type": "string",
+      "description": "OS, CPU, runtime, network profile"
+    },
+    "core_version": {
+      "type": "string"
+    },
+    "asset_lock_digest": {
+      "type": "string"
+    },
+    "started_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "ended_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "outcome": {
+      "enum": [
+        "accepted",
+        "failed",
+        "timeout",
+        "invalid"
+      ],
+      "description": "derived from acceptance.passed when absent"
+    },
+    "invalid_reason": {
+      "type": "string"
+    },
+    "discovery": {
+      "type": "object",
+      "description": "cohort D only",
+      "properties": {
+        "selected_opensilk": {
+          "type": "boolean"
+        },
+        "alternatives": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "cost": {
+      "type": "object",
+      "properties": {
+        "currency": {
+          "type": "string"
+        },
+        "ai": {
+          "type": "number"
+        },
+        "compute": {
+          "type": "number"
+        },
+        "human": {
+          "type": "number"
+        },
+        "pricing_date": {
+          "type": "string",
+          "format": "date"
+        }
+      }
+    },
+    "gates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "passed": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "evidence_refs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "privacy_class": {
+      "enum": [
+        "public",
+        "internal"
+      ]
+    }
   }
 }

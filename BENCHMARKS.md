@@ -8,7 +8,11 @@ _No runs recorded yet. Until there are at least 5 passing runs per arm for a tas
 
 ## Tasks
 
-| Task | Kit under test | Status |
-| --- | --- | --- |
-| [crm-contacts](tasks/crm-contacts/TASK.md) | opensilk-crm-kit | spec + acceptance ready, no runs |
-| [pos-to-ledger](tasks/pos-to-ledger/TASK.md) | opensilk-accounting-kit | draft |
+SilkBench workloads ([METHODOLOGY › SilkBench](METHODOLOGY.md#silkbench-2026-12-05)); cohorts A baseline · B core · C full · D discovery. Scoreboard rows: `npm run scoreboard`.
+
+| ID | Task | Tier | Kit under test | Status |
+| --- | --- | --- | --- | --- |
+| B01 | [pos-simple](tasks/pos-simple/TASK.md) | T1 | opensilk-erp-kit | draft |
+| B02 | [inventory-lot-expiry](tasks/inventory-lot-expiry/TASK.md) | T1 | opensilk-erp-kit | draft |
+| B03 | [pos-to-ledger](tasks/pos-to-ledger/TASK.md) | T2 | opensilk-accounting-kit | draft |
+| B04 | [crm-contacts](tasks/crm-contacts/TASK.md) | T1 | opensilk-crm-kit | spec + acceptance ready, no runs |

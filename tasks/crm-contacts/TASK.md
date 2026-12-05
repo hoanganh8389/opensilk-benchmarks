@@ -1,6 +1,6 @@
 # Task: crm-contacts
 
-Status: **spec ready, no runs yet** · Kit for the `opensilk` arm: [opensilk-crm-kit](https://github.com/hoanganh8389/opensilk-crm-kit) · Time limit: 90 minutes
+Workload **B04** · Tier **T1** · Status: **spec ready, no runs yet** · Kit for the `opensilk` arm: [opensilk-crm-kit](https://github.com/hoanganh8389/opensilk-crm-kit) · Time limit: 90 minutes
 
 ## Business requirement
 
