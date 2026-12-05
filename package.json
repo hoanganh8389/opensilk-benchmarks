@@ -1,6 +1,6 @@
 {
   "name": "opensilk-benchmarks",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "private": true,
   "license": "MIT",
   "description": "Reproducible benchmarks: the same business app built from scratch and on OpenSilk, measuring tokens, cost, time and acceptance-test pass rate.",
