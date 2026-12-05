@@ -60,6 +60,38 @@ test('crm-contacts acceptance passes against a reference implementation', async 
   assert.equal(res.checks, 10);
 });
 
+test('pos-simple (B01) acceptance passes against a reference implementation, and catches a broken one', async () => {
+  const { startPosReference } = await import('./fixtures/pos-simple-reference.mjs');
+  const { execFile } = await import('node:child_process');
+  const { createServer } = await import('node:http');
+  const run = async (server) => {
+    const base = `http://127.0.0.1:${server.address().port}`;
+    const out = await new Promise((r) => execFile(process.execPath, ['tasks/pos-simple/acceptance.mjs', '--base', base, '--json'], (err, stdout) => r({ code: err?.code ?? 0, stdout })));
+    server.close();
+    return { ...JSON.parse(out.stdout), code: out.code };
+  };
+  const good = await run(await startPosReference());
+  assert.deepEqual(good.failed, []);
+  assert.equal(good.code, 0);
+  assert.equal(good.checks, 14);
+  // a broken implementation that lets a cashier cancel (role rewritten on /cancel) must fail the permission check
+  const ref = await startPosReference();
+  const proxy = createServer(async (req, res) => {
+    const headers = { ...req.headers };
+    if (req.url.endsWith('/cancel')) headers['x-role'] = 'manager';
+    let b = '';
+    for await (const c of req) b += c;
+    const r = await fetch(`http://127.0.0.1:${ref.address().port}${req.url}`, { method: req.method, headers, body: b || undefined });
+    res.writeHead(r.status, { 'content-type': 'application/json' });
+    res.end(await r.text());
+  });
+  await new Promise((ok) => proxy.listen(0, '127.0.0.1', ok));
+  const bad = await run(proxy);
+  ref.close();
+  assert.ok(bad.failed.includes('cashier cannot cancel → 403'), JSON.stringify(bad.failed));
+  assert.equal(bad.code, 1);
+});
+
 test('validate and median', () => {
   assert.ok(validate({ arm: 'x' }).length > 1);
   assert.equal(median([3, 1, 2]), 2);

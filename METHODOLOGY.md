@@ -78,11 +78,21 @@ Speed at T0 / T1 is never used to claim T3 / T4.
 - Tokens: input, output, cache, reasoning as the provider reports them, one definition for every cohort, no double counting. Cost: real cost and a normalized cost from the **same pricing snapshot** (`cost.pricing_date`), plus human interventions and compute.
 - Receipts never carry secrets, personal data or raw prompts; public results are aggregates.
 
+### Baseline set-up (owner decision, 2026-12-05)
+
+| Item | Decision |
+| --- | --- |
+| Machine profiles | **both**, reported as separate rows: `linux-ref` (Docker `node:24.15.0-bookworm`, x64, PostgreSQL 16 in a container on the same host) and `windows-dev` (Windows 11, Node v24.15.0 x64, same database) |
+| Model | **Claude Sonnet** (`claude-sonnet-5-5`); the exact model id is recorded in every receipt. Another model is a separate row, never compared directly |
+| Workload specs and acceptance (B01–B03) | lane I (OpenSilk core team) writes the HTTP contracts and acceptance scripts; the owner reviews the specs and the critical invariants before runs |
+
+On `windows-dev`, a run whose harness or app process dies with the Windows native crash `3221226505` (`0xC0000409`, see open-silk LOI-DA-GAP L-160) is recorded as `invalid` with that reason, not as a failure of the cohort; the rate of such runs is reported.
+
 ### Workloads
 
 | ID | Task | Tier | Status |
 | --- | --- | --- | --- |
-| B01 | [pos-simple](tasks/pos-simple/TASK.md) | T1 | draft |
+| B01 | [pos-simple](tasks/pos-simple/TASK.md) | T1 | spec + acceptance ready (14 checks) |
 | B02 | [inventory-lot-expiry](tasks/inventory-lot-expiry/TASK.md) | T1 | draft |
 | B03 | [pos-to-ledger](tasks/pos-to-ledger/TASK.md) (accounting integration — not a full accounting build) | T2 | draft |
 | B04 | [crm-contacts](tasks/crm-contacts/TASK.md) | T1 | spec + acceptance ready |
