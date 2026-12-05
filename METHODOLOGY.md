@@ -93,8 +93,8 @@ On `windows-dev`, a run whose harness or app process dies with the Windows nativ
 | ID | Task | Tier | Status |
 | --- | --- | --- | --- |
 | B01 | [pos-simple](tasks/pos-simple/TASK.md) | T1 | spec + acceptance ready (14 checks) |
-| B02 | [inventory-lot-expiry](tasks/inventory-lot-expiry/TASK.md) | T1 | draft |
-| B03 | [pos-to-ledger](tasks/pos-to-ledger/TASK.md) (accounting integration — not a full accounting build) | T2 | draft |
+| B02 | [inventory-lot-expiry](tasks/inventory-lot-expiry/TASK.md) | T1 | spec + acceptance ready (13 checks) |
+| B03 | [pos-to-ledger](tasks/pos-to-ledger/TASK.md) (accounting integration — not a full accounting build) | T2 | spec + acceptance ready (14 checks) |
 | B04 | [crm-contacts](tasks/crm-contacts/TASK.md) | T1 | spec + acceptance ready |
 
 Each workload gets an immutable spec version, fixtures without personal data, hidden / holdout checks, critical invariants, a time and token budget and expected side effects; a domain owner reviews the spec and the critical tests. No task is tuned for OpenSilk. Later: retail variants, multi-branch, procurement / AP, CRM, service booking, small manufacturing, cross-app agent workflows, upgrade / restore, and non-business or existing-stack tasks that check for false invocation.
