@@ -35,9 +35,59 @@ A run ends when the agent says it is done, or after the task's time limit. Then 
 
 ## Statistics
 
-- At least **5 passing runs per arm** per task and model before any reduction is stated (`tools/report.mjs` enforces it).
+- At least **5 passing runs per arm** per task and model before any reduction is stated (`tools/report.mjs` enforces it); **10** per cohort before a SilkBench scoreboard checkpoint.
 - Report the **median** per arm and the reduction `1 − median(opensilk) / median(baseline)`; list every run in `results/`.
 - A result is specific to its task, model and kit commit. It does not generalize to "every business app".
+
+## SilkBench (2026-12-05)
+
+SilkBench is this method extended to the cohorts, tiers and receipts of the [Bizcity Agent-Centric Strategy](https://github.com/hoanganh8389/bizcity-platform/blob/main/docs/strategy/BIZCITY-AGENT-CENTRIC-STRATEGY.md) §6. Its numbers feed the public [Agent Adoption Scoreboard](https://github.com/hoanganh8389/opensilk-growth/blob/main/reports/scoreboard.md) (PE01 token reduction, PE03 cost, PE04 time, PE05 accepted rate). Older results stay valid: `baseline` is cohort A, `opensilk` is cohort C.
+
+### Cohorts
+
+| Cohort | `arm` | Set-up |
+| --- | --- | --- |
+| A Baseline | `baseline` | the agent picks a common stack; scaffolds and public libraries allowed; no OpenSilk |
+| B Core | `opensilk-core` | OpenSilk core / app runner only; no registry assets beyond the standard sample |
+| C Full | `opensilk` | core + skills + verified registry assets (the matching kit), same scope |
+| D Discovery | `discovery` | no framework named, no skill installed, neutral search; records whether OpenSilk was selected and whether the run succeeded |
+| E Installed routing | separate eval (no build run) | skill installed; matching and non-matching prompts; measures correct and false invocation (AD09, AD10) |
+
+Never mix cohorts, models, providers or cache modes in one number. A different model or provider is a different row, not a comparison.
+
+### Tiers
+
+| Tier | Accepted when |
+| --- | --- |
+| T0 Sample | generated app answers health + smoke; not a business MVP |
+| T1 Simple MVP | small scope, business tests, auth / permissions, no critical finding in the tested scope; not production-ready by default |
+| T2 Trusted business app | T1 + critical invariants, integration, conformance, permissions, reconciliation, safe migrations, domain review |
+| T3 Production reference | T2 + deployment health, observability, backup / restore, security assessment, runbook, human approvals |
+| T4 Evolvable ecosystem | T3 + supported core upgrade rehearsal, extension, agent handover, cross-app continuity and recovery |
+
+Speed at T0 / T1 is never used to claim T3 / T4.
+
+### Baseline protocol (D0–D14)
+
+- Same exact model version, effort, tool permissions, compute profile, network, task spec, budget, time window, dependency versions and acceptance suite for every cohort.
+- At least **5 runs per cohort per workload** while exploring; **≥ 10 runs** before a scoreboard checkpoint (`tools/report.mjs` keeps every status `unknown` below that). More runs when the spread is large; publish `n`.
+- Randomize the order of runs; a fresh isolated repo and session per run; no leakage between runs.
+- **Cold and warm cache are separate rows** (`cache_mode`); report the cache mode of every run.
+- Outcomes: `accepted` · `failed` · `timeout` · `invalid` (with `invalid_reason`). Failed and timed-out runs **stay in the denominator** of the accepted rate and in the cost; invalid runs are listed with their reason and counted separately. A missing acceptance gate is a fail.
+- Time is reported as time-to-accepted **with** the accepted rate and the time budget.
+- Tokens: input, output, cache, reasoning as the provider reports them, one definition for every cohort, no double counting. Cost: real cost and a normalized cost from the **same pricing snapshot** (`cost.pricing_date`), plus human interventions and compute.
+- Receipts never carry secrets, personal data or raw prompts; public results are aggregates.
+
+### Workloads
+
+| ID | Task | Tier | Status |
+| --- | --- | --- | --- |
+| B01 | [pos-simple](tasks/pos-simple/TASK.md) | T1 | draft |
+| B02 | [inventory-lot-expiry](tasks/inventory-lot-expiry/TASK.md) | T1 | draft |
+| B03 | [pos-to-ledger](tasks/pos-to-ledger/TASK.md) (accounting integration — not a full accounting build) | T2 | draft |
+| B04 | [crm-contacts](tasks/crm-contacts/TASK.md) | T1 | spec + acceptance ready |
+
+Each workload gets an immutable spec version, fixtures without personal data, hidden / holdout checks, critical invariants, a time and token budget and expected side effects; a domain owner reviews the spec and the critical tests. No task is tuned for OpenSilk. Later: retail variants, multi-branch, procurement / AP, CRM, service booking, small manufacturing, cross-app agent workflows, upgrade / restore, and non-business or existing-stack tasks that check for false invocation.
 
 ## What this does not measure
 

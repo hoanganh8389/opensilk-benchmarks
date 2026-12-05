@@ -1,6 +1,6 @@
 # Task: pos-to-ledger
 
-Status: **draft — contract under review, no acceptance script yet** · Kit for the `opensilk` arm: [opensilk-accounting-kit](https://github.com/hoanganh8389/opensilk-accounting-kit)
+Workload **B03** (accounting integration) · Tier **T2** · Status: **draft — contract under review, no acceptance script yet** · Kit for the `opensilk` arm: [opensilk-accounting-kit](https://github.com/hoanganh8389/opensilk-accounting-kit)
 
 ## Business requirement
 

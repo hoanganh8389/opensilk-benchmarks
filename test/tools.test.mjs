@@ -4,7 +4,7 @@ import { mkdtempSync, mkdirSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { countSessions } from '../tools/tokens.mjs';
-import { summarize, validate, median, renderTable } from '../tools/report.mjs';
+import { summarize, validate, median, renderTable, scoreboardActuals, COHORTS } from '../tools/report.mjs';
 
 const line = (o) => JSON.stringify(o);
 const asst = (id, usage, extra = {}) => line({ type: 'assistant', timestamp: extra.ts ?? '2026-11-29T00:00:00Z', isSidechain: !!extra.side, message: { id, model: 'm1', usage, content: extra.content ?? [] } });
@@ -64,4 +64,51 @@ test('validate and median', () => {
   assert.ok(validate({ arm: 'x' }).length > 1);
   assert.equal(median([3, 1, 2]), 2);
   assert.equal(median([4, 1, 2, 3]), 2.5);
+});
+
+// ── SilkBench (METHODOLOGY "SilkBench") ──
+const sb = (arm, i, { tokens = 1000, wall = 600, ...o } = {}) => ({ task: 'pos-simple', arm, run: i, date: '2026-12-05', model: 'm', agent: { name: 'claude-code' }, tier: 'T1', cache_mode: 'cold',
+  acceptance: { passed: o.outcome ? o.outcome === 'accepted' : true }, tokens: { total_tokens: tokens, wallSeconds: wall }, ...o });
+
+test('SilkBench receipt: outcome / tier / cache / cost are checked when present; old results stay valid', () => {
+  assert.deepEqual(validate(sb('baseline', 1)), []);
+  assert.deepEqual(validate(sb('opensilk-core', 1)), [], 'cohort B arm');
+  assert.deepEqual(validate(sb('discovery', 1)), [], 'cohort D arm');
+  assert.match(validate(sb('opensilk', 1, { outcome: 'invalid' })).join(), /invalid_reason/);
+  assert.match(validate({ ...sb('opensilk', 1), outcome: 'accepted', acceptance: { passed: false } }).join(), /missing acceptance gate is a fail/);
+  assert.match(validate(sb('opensilk', 1, { tier: 'T9' })).join(), /tier/);
+  assert.match(validate(sb('opensilk', 1, { cache_mode: 'hot' })).join(), /cache_mode/);
+  assert.match(validate(sb('opensilk', 1, { cost: { ai: 1.2 } })).join(), /pricing_date/);
+});
+
+test('SilkBench: failures and timeouts stay in the denominator; invalid runs are excluded; cold and warm are separate groups', () => {
+  const runs = [
+    ...[1, 2, 3, 4, 5, 6].map((i) => sb('baseline', i, { tokens: 1000, wall: 1000 })),
+    ...[1, 2, 3, 4].map((i) => sb('opensilk', i, { tokens: 400, wall: 500, outcome: 'accepted' })),
+    sb('opensilk', 5, { outcome: 'failed' }), sb('opensilk', 6, { outcome: 'timeout' }), sb('opensilk', 7, { outcome: 'invalid', invalid_reason: 'harness crashed' }),
+    sb('opensilk', 8, { cache_mode: 'warm', tokens: 100 }),
+  ];
+  const rows = summarize(runs);
+  assert.equal(rows.length, 2, 'cold and warm never mixed');
+  const cold = rows.find((r) => r.cache === 'cold');
+  assert.deepEqual([cold.opensilk.runs, cold.opensilk.invalid, cold.opensilk.passed], [7, 1, 4]);
+  assert.equal(cold.opensilk.acceptedRate, 4 / 6, 'failed + timeout counted, invalid not');
+  assert.equal(cold.valid, false, '4 accepted < 5: no reduction printed');
+});
+
+test('SilkBench → scoreboard actuals: unknown below 10 accepted runs per cohort or without a catalog; pass / miss against the D30 target otherwise', () => {
+  const catalog = { metric_schema_version: '0.1.0', metrics: [
+    { id: 'PE01', comparison: '>=', targets: { D30: 20 } }, { id: 'PE04', comparison: '>=', targets: { D30: 20 } }, { id: 'PE05', comparison: '>=', targets: { D30: 75 } }] };
+  const ten = [...Array.from({ length: 10 }, (_, i) => sb('baseline', i + 1, { tokens: 1000, wall: 1000 })),
+    ...Array.from({ length: 10 }, (_, i) => sb('opensilk', i + 1, { tokens: 900, wall: 500 }))];
+  const rows = summarize(ten);
+  const noCat = scoreboardActuals(rows);
+  assert.ok(noCat.every((a) => a.status === 'unknown'), 'no catalog ⇒ unknown');
+  const got = Object.fromEntries(scoreboardActuals(rows, { catalog }).map((a) => [a.metric_id, a]));
+  assert.deepEqual([got.PE01.value, got.PE01.status], [10, 'miss'], 'token reduction 10 % < 20 % target');
+  assert.deepEqual([got.PE04.value, got.PE04.status], [50, 'pass']);
+  assert.deepEqual([got.PE05.value, got.PE05.numerator, got.PE05.denominator, got.PE05.status], [100, 10, 10, 'pass']);
+  const nine = summarize(ten.filter((r) => !(r.arm === 'opensilk' && r.run === 10)));
+  assert.ok(scoreboardActuals(nine, { catalog }).filter((a) => a.metric_id !== 'PE05').every((a) => a.status === 'unknown' && /reach 10/.test(a.next_action)));
+  assert.equal(COHORTS.opensilk, 'C'); assert.equal(COHORTS.baseline, 'A');
 });

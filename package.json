@@ -1,6 +1,6 @@
 {
   "name": "opensilk-benchmarks",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "license": "MIT",
   "description": "Reproducible benchmarks: the same business app built from scratch and on OpenSilk, measuring tokens, cost, time and acceptance-test pass rate.",
@@ -8,7 +8,8 @@
   "scripts": {
     "test": "node --test test/*.test.mjs",
     "tokens": "node tools/tokens.mjs",
-    "report": "node tools/report.mjs"
+    "report": "node tools/report.mjs",
+    "scoreboard": "node tools/report.mjs --scoreboard results/scoreboard-actuals.json"
   },
   "engines": {
     "node": ">=22.12"
