@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.2 — 2026-12-05
+
+- B02 `inventory-lot-expiry` (T1): HTTP contract (receipts, FEFO issues, transfers keeping lot + expiry, on-hand, expiring report, reversing movements), prompt per cohort, `acceptance.mjs` with 13 black-box checks including the critical invariants (on-hand = sum of movements, no expired lot issued, all-or-nothing issue, transfer keeps lot + expiry, movements never edited). Tested against an in-memory reference implementation.
+- B03 `pos-to-ledger` (T2, accounting integration): fixed TT99 chart with English labels, accountant-owned account mapping, moving-average cost, HTTP contract, prompt per cohort, `acceptance.mjs` with 14 black-box checks including the critical invariants (every journal balances, exact posting shape incl. VAT 10 % and 8 % rounding, one sale ⇒ one journal, refund = linked reversing journal at the original cost, journals never edited, mapping change honoured, trial balance balances). Tested against a reference implementation and against a broken one that hard-codes the revenue account, which must fail exactly that check.
+- All acceptance scripts end with `process.exitCode` (never `process.exit()`) so open sockets cannot crash Node on Windows.
+
 ## 0.2.1 — 2026-12-05
 
 - Baseline set-up decided by the owner: machine profiles `linux-ref` and `windows-dev` (separate rows), model `claude-sonnet-5-5`, lane I writes B01–B03 contracts and acceptance, the owner reviews specs and critical invariants. Windows native crashes (`3221226505`) are `invalid` runs with their reason.

@@ -92,6 +92,34 @@ test('pos-simple (B01) acceptance passes against a reference implementation, and
   assert.equal(bad.code, 1);
 });
 
+/** Run an acceptance script against a server; returns its --json result + exit code. */
+async function acceptance(task, server) {
+  const { execFile } = await import('node:child_process');
+  const base = `http://127.0.0.1:${server.address().port}`;
+  const out = await new Promise((r) => execFile(process.execPath, [`tasks/${task}/acceptance.mjs`, '--base', base, '--json'], (err, stdout) => r({ code: err?.code ?? 0, stdout })));
+  server.close();
+  return { ...JSON.parse(out.stdout), code: out.code };
+}
+
+test('inventory-lot-expiry (B02) acceptance passes against a reference implementation', async () => {
+  const { startInventoryReference } = await import('./fixtures/inventory-reference.mjs');
+  const r = await acceptance('inventory-lot-expiry', await startInventoryReference());
+  assert.deepEqual(r.failed, []);
+  assert.equal(r.code, 0);
+  assert.equal(r.checks, 13);
+});
+
+test('pos-to-ledger (B03) acceptance passes against a reference implementation, and catches a hard-coded revenue account', async () => {
+  const { startLedgerReference } = await import('./fixtures/ledger-reference.mjs');
+  const good = await acceptance('pos-to-ledger', await startLedgerReference());
+  assert.deepEqual(good.failed, []);
+  assert.equal(good.code, 0);
+  assert.equal(good.checks, 14);
+  const bad = await acceptance('pos-to-ledger', await startLedgerReference(0, { hardcodeRevenue: true }));
+  assert.deepEqual(bad.failed, ['no hard-coded account: after the accountant maps revenue to 5118, the next sale credits 5118, earlier journals unchanged']);
+  assert.equal(bad.code, 1);
+});
+
 test('validate and median', () => {
   assert.ok(validate({ arm: 'x' }).length > 1);
   assert.equal(median([3, 1, 2]), 2);
