@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.0 — 2026-12-05
+
+- `tools/run.mjs` (`npm run bench`): the SilkBench harness — fresh folder per run, cohort set-up (kit + skill, or built core), `claude -p` with `claude-sonnet-5-5` in a clean profile (`CLAUDE_CONFIG_DIR` per run, `ANTHROPIC_API_KEY`), time limit from TASK.md, app started with `npm start` on `PORT`, acceptance, tokens from the run's own transcript, receipt into `results/<task>/<profile>/` (never overwritten); Windows native crash ⇒ `invalid` with reason; `--dry-run` prints the plan and the exact prompt; `--fake-agent` for self-tests. `claude` is called without a shell so the multi-line prompt reaches it verbatim.
+- Every base prompt (all cohorts alike) now says: start with `npm start`, listen on `PORT` — so the harness can start the app. No runs existed yet.
+- Tests: prompt per cohort for all four tasks, task metadata, outcome classes, and a full harness run with a fake agent (fresh folder, npm start, 14/14 acceptance, valid receipt, no overwrite).
+
 ## 0.2.2 — 2026-12-05
 
 - B02 `inventory-lot-expiry` (T1): HTTP contract (receipts, FEFO issues, transfers keeping lot + expiry, on-hand, expiring report, reversing movements), prompt per cohort, `acceptance.mjs` with 13 black-box checks including the critical invariants (on-hand = sum of movements, no expired lot issued, all-or-nothing issue, transfer keeps lot + expiry, movements never edited). Tested against an in-memory reference implementation.

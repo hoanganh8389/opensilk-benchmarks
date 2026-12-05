@@ -5,6 +5,7 @@ Paste this into a fresh agent session started in the empty project folder, with 
 ```text
 Build the application described in TASK.md (copied into this folder). Implement exactly the HTTP contract in it,
 in TypeScript on Node.js, with a persistent store. Add a README with the command to start it and the port.
+It must start with `npm start` and listen on the port given in the PORT environment variable.
 When you are done, start it and make sure `node acceptance.mjs --base http://localhost:<port>` passes.
 ```
 

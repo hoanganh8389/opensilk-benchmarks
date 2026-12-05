@@ -1,5 +1,28 @@
 # Running a benchmark
 
+## Automated (SilkBench harness)
+
+```bash
+export ANTHROPIC_API_KEY=...            # a clean profile has no login; the key is read from the environment only
+npm run bench -- --task pos-simple --arm baseline --run 1 --profile windows-dev
+npm run bench -- --task pos-simple --arm opensilk --run 1 --profile windows-dev [--kit-dir ../opensilk-erp-kit]
+npm run bench -- --task pos-simple --arm opensilk-core --run 1 --profile linux-ref --core-dir ../open-silk
+npm run bench -- --task pos-simple --arm opensilk --run 1 --profile windows-dev --dry-run   # the plan and the exact prompt, nothing runs
+```
+
+One run = one cohort of one task. `tools/run.mjs`:
+
+1. makes a fresh folder `<workdir>/<task>/<profile>/<arm>-<run>/app` (default workdir `../osb-runs`) with `TASK.md` and `acceptance.mjs`, and sets up the cohort (kit + skill for `opensilk`, a built core for `opensilk-core`);
+2. runs `claude -p` with the cohort's prompt from `PROMPT.md`, `--model claude-sonnet-5-5` (override with `--model`), a known `--session-id`, `--permission-mode bypassPermissions`, and `CLAUDE_CONFIG_DIR` set to a fresh folder — no user CLAUDE.md, memory or settings — killed at the task's time limit;
+3. starts the app with `npm start` on a free `PORT`, runs the acceptance script, stops the app;
+4. counts tokens from that run's own transcript (kept in the run folder, not in the repo) and writes `results/<task>/<profile>/<arm>-<run>.json` (never overwritten). A Windows native crash (`3221226505`) is recorded as `invalid` with its reason.
+
+**Safety:** the agent runs with `bypassPermissions` inside the run folder. Run the harness in a throwaway VM or container (`linux-ref`: Docker `node:24.15.0-bookworm`) or under a throwaway Windows user — never on a machine with secrets or production data. Persistence is still checked by hand (restart the app, data still there). Then `npm test && npm run report`.
+
+`--fake-agent <dir>` copies a ready app instead of running an agent: a harness self-test only, never a benchmark result (the receipt says so).
+
+## By hand
+
 One run = one arm of one task, in a fresh agent session. Repeat until each arm has at least 5 passing runs.
 
 ## 1. Prepare a clean folder
