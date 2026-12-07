@@ -1,0 +1,42 @@
+{
+  "$schema": "https://github.com/hoanganh8389/opensilk-growth/blob/main/schema/geo-manifest.schema.json",
+  "schema": "opensilk_geo@1",
+  "entity_id": "opensilk-benchmarks",
+  "derived_from": null,
+  "kind": "tool",
+  "name": "OpenSilk Benchmarks",
+  "summary": {
+    "en": "Reproducible benchmarks: the same business app built from scratch and on OpenSilk, measuring tokens, cost, time and acceptance-test pass rate.",
+    "vi": "Benchmark tái lập được: cùng một ứng dụng doanh nghiệp xây từ đầu và trên OpenSilk, đo token, chi phí, thời gian và tỉ lệ đạt test nghiệm thu."
+  },
+  "domain": "benchmarking",
+  "intents": [
+    "measure-ai-coding-cost",
+    "reproducible-benchmark",
+    "compare-with-and-without-foundation"
+  ],
+  "foundations": [
+    {
+      "entity_id": "opensilk",
+      "version": null
+    }
+  ],
+  "trust": {
+    "standard": null,
+    "status": "unverified",
+    "evidence_ref": null,
+    "scope": []
+  },
+  "visibility": "public",
+  "keywords": [
+    "reduce Claude Code token usage",
+    "reproducible LLM cost benchmark"
+  ],
+  "author": "Johnny Chu - Chu Hoàng Anh",
+  "support": {
+    "repository": "hoanganh8389/open-silk",
+    "surfaces": [
+      "readme"
+    ]
+  }
+}
