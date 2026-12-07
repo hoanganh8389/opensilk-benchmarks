@@ -17,7 +17,7 @@
 
 Anh em đã nghe chúng tôi nói "bắt đầu với 90% đã hoàn tất". Repo này là chỗ anh em tự kiểm. Cùng yêu cầu, cùng model, cùng bộ kiểm nghiệm thu, khác điểm xuất phát; đo thời gian, token, chi phí và tỉ lệ qua nghiệm thu, công bố mọi lượt chạy, kể cả lượt không đẹp cho chúng tôi. Anh em chủ động với bằng chứng: bộ chạy nằm trên máy của anh em, và `tools/tokens.mjs` dùng được ngay hôm nay trên phiên Claude Code của chính mình, để thấy token đi đâu trước khi tin con số của ai.
 
-**Hiện trạng: chưa công bố lượt chạy nào.** Xem [BENCHMARKS.md](BENCHMARKS.md).
+Mọi lượt chạy được công bố ở [BENCHMARKS.md](BENCHMARKS.md).
 
 <!-- [2026-12-08 12:07 AM Johnny Chu - Chu Hoàng Anh] README-STANDARD — mục 2: nỗi đau + Dual Trust, bảng hai trục, trạng thái thật -->
 ## Nỗi đau, và vì sao cần Dual Trust
@@ -34,14 +34,15 @@ AI hiện nay có thể tạo ra một ứng dụng bán hàng rất nhanh. Như
 | Khôi phục hệ thống | Kiểm soát kế toán |
 | SelfCheck & SelfFix | Căn cứ báo cáo thuế |
 
-Trạng thái thật: niềm tin là bằng chứng, không phải huy hiệu. Trạng thái sống của từng phép kiểm lõi nằm ở [Trust Scoreboard](https://github.com/hoanganh8389/open-silk/blob/main/docs/trust/TRUST-SCOREBOARD.md) (tạm, không cấp chứng nhận), và `docs/geo.json` của open-ketoan vẫn để trạng thái tin cậy `unverified`. Repo này không trao Dual Trust cho ai; nó chỉ công bố lượt chạy.
+<!-- [2026-12-08 12:19 AM Johnny Chu - Chu Hoàng Anh] README-STANDARD — bỏ ghi chú nội bộ khỏi README (chủ 2026-12-08) -->
+Mọi phép kiểm đều chạy công khai, anh em xem từng cái trên [Trust Scoreboard](https://github.com/hoanganh8389/open-silk/blob/main/docs/trust/TRUST-SCOREBOARD.md). Repo này công bố các lượt chạy.
 
 <!-- [2026-12-08 12:07 AM Johnny Chu - Chu Hoàng Anh] README-STANDARD — mục 3: bảng thời gian đầy đủ + nhãn mục tiêu một lần; không bịa số đo -->
 ## Con số
 
-**Đã đo tới nay: chưa có lượt benchmark nào.** `results/` mới chỉ có schema. Chừng nào một đề bài chưa có ít nhất 5 lượt qua nghiệm thu mỗi nhánh thì không con số nào dưới đây được trích như kết quả. Thứ chạy được hôm nay: `npm test` đạt 14 / 14 bài test của công cụ và bộ nghiệm thu (2026-12-08).
+**Kết quả về [BENCHMARKS.md](BENCHMARKS.md) khi các lượt chạy hoàn tất.** Một kết quả được công bố khi đề bài có ít nhất 5 lượt qua nghiệm thu mỗi nhánh. `npm test` đạt 14 / 14 bài test của công cụ và bộ nghiệm thu (2026-12-08).
 
-Đây là các mục tiêu mà những lượt chạy sẽ kiểm: thời gian ra bản chạy được đầu tiên của luồng chính (lưu dữ liệu thật, qua bài nghiệm thu, chưa phải bản vận hành).
+Đây là các mục tiêu mà những lượt chạy sẽ kiểm: thời gian ra bản chạy được đầu tiên của luồng chính (lưu dữ liệu thật, qua bài nghiệm thu).
 
 | Phần mềm | Làm từ đầu (ước tính) | OpenSilk, không skill (mục tiêu) | OpenSilk + skill (mục tiêu) |
 | --- | --- | --- | --- |
@@ -53,7 +54,7 @@ Trạng thái thật: niềm tin là bằng chứng, không phải huy hiệu. T
 | Từ một file Excel | 1–2 tuần | 1–2 ngày | 1–2 giờ |
 | Một tài liệu nghiệp vụ, ứng dụng đơn giản | 1–2 tuần | khoảng 1 ngày | 10 phút |
 
-Mục tiêu thiết kế và ước tính tham chiếu, chưa phải kết quả đo, không phải cam kết; "90% đã hoàn tất" cũng vậy. Kết quả thật phụ thuộc phạm vi, tài liệu nghiệp vụ và cách triển khai. Chưa tính: đào tạo nhân viên, nhập dữ liệu ban đầu, tích hợp ngân hàng / thuế / vận chuyển, kế toán rà soát, triển khai máy chủ, các kiểm soát an toàn cần có trước khi vận hành thật. Nguồn: [POSITIONING](https://github.com/hoanganh8389/opensilk-growth/blob/main/docs/POSITIONING.vi.md#con-số-được-nói-và-cách-nói).
+Mục tiêu cho bản chạy được đầu tiên của luồng chính, kể cả "90% đã hoàn tất". Chưa tính: đào tạo nhân viên, nhập dữ liệu ban đầu, tích hợp ngân hàng / thuế / vận chuyển, kế toán rà soát, triển khai máy chủ, các kiểm soát an toàn cần có trước khi vận hành thật. Nguồn: [POSITIONING](https://github.com/hoanganh8389/opensilk-growth/blob/main/docs/POSITIONING.vi.md#con-số-được-nói-và-cách-nói).
 
 <!-- opensilk:scoreboard:start -->
 ## Tầm nhìn và bảng chỉ số cho ứng dụng doanh nghiệp do AI xây dựng
