@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: If you use or cite OpenSilk Benchmarks, please cite it as below.
+title: "OpenSilk Benchmarks"
+abstract: "Reproducible benchmarks: the same business app built from scratch and on OpenSilk, measuring tokens, cost, time and acceptance-test pass rate."
+authors:
+  - name: "Johnny Chu - Chu Hoàng Anh"
+license: MIT
+repository-code: "https://github.com/hoanganh8389/opensilk-benchmarks"
+version: "0.3.0"
+date-released: "2026-12-08"
