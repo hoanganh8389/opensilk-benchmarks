@@ -10,8 +10,6 @@
 > - Start with 90% done. Build with Dual Trust.
 > - AI does not rebuild the foundation. People do not need to become technical experts. Both focus on the business.
 > - Own your code and your data.
->
-> <sub>The 90% figure is a design target, not a measured result. Actual results depend on scope and implementation. Proof: [opensilk-benchmarks](https://github.com/hoanganh8389/opensilk-benchmarks).</sub>
 <!-- opensilk:value:end -->
 
 <!-- [2026-12-08 12:07 AM Johnny Chu - Chu Hoàng Anh] README-STANDARD — section 1: opening that talks to developers, no aside next to the slogan -->
@@ -148,11 +146,12 @@ Do not change the task, prompt or acceptance checks. Record results with tools/t
 | [opensilk-crm-kit](https://github.com/hoanganh8389/opensilk-crm-kit) | CRM: one contact_id across channels, inbox |
 | [clone-everything](https://github.com/hoanganh8389/clone-everything) | One business document → one app in 10 minutes |
 | [excel-to-anything](https://github.com/hoanganh8389/excel-to-anything) | One Excel → one working app |
+| [screenshot-to-anything](https://github.com/hoanganh8389/screenshot-to-anything) | Screenshots of rented software → your own app |
 | [vibe-to-production](https://github.com/hoanganh8389/vibe-to-production) | The app you built with AI → evidence it is ready for production |
 | [open-silk](https://github.com/hoanganh8389/open-silk) | Core runtime `@bizcity/*`: master data, documents, sync |
 | [open-ketoan](https://github.com/hoanganh8389/open-ketoan) | Accounting engine (Vietnam, double-entry ledger) |
 | [open-cake](https://github.com/hoanganh8389/open-cake) | Customer framework (web CRM) |
-| [open-kiot](https://github.com/hoanganh8389/open-kiot) | Retail POS for store chains (P0: design, no code yet) |
+| [open-kiot](https://github.com/hoanganh8389/open-kiot) | Retail POS for store chains (API skeleton and pricing engine; checkout planned) |
 
 _Build less infrastructure. Build more business. Own your code. Own your data._
 <!-- opensilk:ecosystem:end -->
