@@ -120,6 +120,17 @@ test('pos-to-ledger (B03) acceptance passes against a reference implementation, 
   assert.equal(bad.code, 1);
 });
 
+test('stock-transfer-in-transit (B05) acceptance passes against a reference implementation, and catches a ship replay that moves stock twice', async () => {
+  const { startTransferReference } = await import('./fixtures/transfer-reference.mjs');
+  const good = await acceptance('stock-transfer-in-transit', await startTransferReference());
+  assert.deepEqual(good.failed, []);
+  assert.equal(good.code, 0);
+  assert.equal(good.checks, 12);
+  const bad = await acceptance('stock-transfer-in-transit', await startTransferReference(0, { ignoreIdempotency: true }));
+  assert.ok(bad.failed.includes('same Idempotency-Key ⇒ same result, ships once'), JSON.stringify(bad.failed));
+  assert.equal(bad.code, 1);
+});
+
 test('validate and median', () => {
   assert.ok(validate({ arm: 'x' }).length > 1);
   assert.equal(median([3, 1, 2]), 2);

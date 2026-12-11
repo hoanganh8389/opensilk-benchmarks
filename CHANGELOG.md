@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Task B05 `stock-transfer-in-transit` (T1, erp kit): transfers between branches with goods in transit, idempotent ship, partial receipts, return, one accounting document per step. Acceptance (12 checks) opens with the numeric oracle of the PHASE-006 pilot (opensilk-pilot-dieu-chuyen); a reference implementation tests it, and a reference that ignores the idempotency key is caught.
+
 ## 0.3.0 — 2026-12-05
 
 - `tools/run.mjs` (`npm run bench`): the SilkBench harness — fresh folder per run, cohort set-up (kit + skill, or built core), `claude -p` with `claude-sonnet-5-5` in a clean profile (`CLAUDE_CONFIG_DIR` per run, `ANTHROPIC_API_KEY`), time limit from TASK.md, app started with `npm start` on `PORT`, acceptance, tokens from the run's own transcript, receipt into `results/<task>/<profile>/` (never overwritten); Windows native crash ⇒ `invalid` with reason; `--dry-run` prints the plan and the exact prompt; `--fake-agent` for self-tests. `claude` is called without a shell so the multi-line prompt reaches it verbatim.
