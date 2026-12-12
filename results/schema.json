@@ -262,6 +262,51 @@
           "type": "string"
         }
       }
+    },
+    "verification": {
+      "type": "object",
+      "description": "tools/verify.mjs: the app checked again on a clean machine, with the holdout checks and a restart",
+      "required": [
+        "checks",
+        "failed"
+      ],
+      "properties": {
+        "checks": {
+          "type": "integer"
+        },
+        "failed": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "core_use": {
+      "type": "object",
+      "description": "functions and values the app imports from the OpenSilk core (types do not count); borrowed = third-party packages loaded from the core node_modules",
+      "required": [
+        "symbols",
+        "names",
+        "borrowed"
+      ],
+      "properties": {
+        "symbols": {
+          "type": "integer"
+        },
+        "names": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "borrowed": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
     }
   }
 }

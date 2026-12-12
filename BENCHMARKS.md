@@ -16,4 +16,5 @@ SilkBench workloads ([METHODOLOGY › SilkBench](METHODOLOGY.md#silkbench-2026-1
 | B02 | [inventory-lot-expiry](tasks/inventory-lot-expiry/TASK.md) | T1 | opensilk-erp-kit | spec + acceptance ready (13 checks), no runs |
 | B03 | [pos-to-ledger](tasks/pos-to-ledger/TASK.md) | T2 | opensilk-accounting-kit | spec + acceptance ready (14 checks), no runs |
 | B04 | [crm-contacts](tasks/crm-contacts/TASK.md) | T1 | opensilk-crm-kit | spec + acceptance ready, no runs |
-| B05 | [stock-transfer-in-transit](tasks/stock-transfer-in-transit/TASK.md) | T1 | opensilk-erp-kit | spec + acceptance ready (12 checks), no runs — from the PHASE-006 Business App Starter pilot |
+| B05 | [stock-transfer-in-transit](tasks/stock-transfer-in-transit/TASK.md) | T1 | opensilk-erp-kit | spec + acceptance ready (12 checks), 3 exploratory Library Impact runs ([order 1](experiments/ORDER-1.md)), none for a cohort — from the PHASE-006 Business App Starter pilot |
+| B06 | [stock-transfer-approval](tasks/stock-transfer-approval/TASK.md) | T2 | opensilk-erp-kit | spec + acceptance ready (13 visible + 12 holdout checks), no runs |

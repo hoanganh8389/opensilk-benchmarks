@@ -200,7 +200,7 @@ async function main() {
     const appProc = spawn('npm', ['start'], { cwd: app, env: { ...process.env, PORT: String(port) }, stdio: 'ignore', shell: process.platform === 'win32', detached: process.platform !== 'win32' });
     for (let i = 0; i < 60 && !appStarted; i++) { await wait(1000); appStarted = await fetch(`http://127.0.0.1:${port}/`).then(() => true, () => false); }
     if (appStarted) {
-      const r = spawnSync(process.execPath, [join(app, 'acceptance.mjs'), '--base', `http://127.0.0.1:${port}`, '--json'], { encoding: 'utf8', timeout: 300_000 });
+      const r = spawnSync(process.execPath, [join(app, 'acceptance.mjs'), '--base', `http://127.0.0.1:${port}`, '--json'], { cwd: app, encoding: 'utf8', timeout: 300_000 }); // cwd: a task may read a file the app provides (api.json)
       acceptanceExit = r.status;
       try { acceptance = JSON.parse(r.stdout); } catch { acceptance = null; }
     }

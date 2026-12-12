@@ -11,7 +11,7 @@ import { validate } from '../tools/report.mjs';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const read = (p) => readFileSync(join(ROOT, p), 'utf8').replace(/\r\n/g, '\n');
-const TASKS = ['crm-contacts', 'pos-simple', 'inventory-lot-expiry', 'pos-to-ledger', 'stock-transfer-in-transit'];
+const TASKS = ['crm-contacts', 'pos-simple', 'inventory-lot-expiry', 'pos-to-ledger', 'stock-transfer-in-transit', 'stock-transfer-approval'];
 
 test('prompt per cohort: base for A / D, base + kit line for C, base + core line for B; every base prompt has the start convention', () => {
   for (const t of TASKS) {
@@ -22,7 +22,7 @@ test('prompt per cohort: base for A / D, base + kit line for C, base + core line
     assert.match(promptFor(md, 'opensilk'), /kit is cloned at \.\.\/opensilk-/, `${t}: kit line`);
     assert.ok(promptFor(md, 'opensilk').startsWith(base));
   }
-  for (const t of ['pos-simple', 'inventory-lot-expiry', 'pos-to-ledger', 'stock-transfer-in-transit']) assert.match(promptFor(read(`tasks/${t}/PROMPT.md`), 'opensilk-core'), /OpenSilk core is cloned at \.\.\/open-silk/);
+  for (const t of ['pos-simple', 'inventory-lot-expiry', 'pos-to-ledger', 'stock-transfer-in-transit', 'stock-transfer-approval']) assert.match(promptFor(read(`tasks/${t}/PROMPT.md`), 'opensilk-core'), /OpenSilk core is cloned at \.\.\/open-silk/);
   assert.throws(() => promptFor(read('tasks/crm-contacts/PROMPT.md'), 'opensilk-core'), /no line for arm opensilk-core/, 'no silent fallback when a cohort line is missing');
 });
 

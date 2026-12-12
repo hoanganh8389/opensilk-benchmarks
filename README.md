@@ -111,6 +111,7 @@ node tools/tokens.mjs --latest ~/.claude/projects/<project>   # token totals of 
 | B02 | [inventory-lot-expiry](tasks/inventory-lot-expiry/TASK.md) | stock by lot and expiry date | opensilk-erp-kit | spec + acceptance ready (13 checks), no runs |
 | B03 | [pos-to-ledger](tasks/pos-to-ledger/TASK.md) | POS sales posted once to a balanced double-entry ledger, refunds by reversal | [opensilk-accounting-kit](https://github.com/hoanganh8389/opensilk-accounting-kit) | spec + acceptance ready (14 checks), no runs |
 | B04 | [crm-contacts](tasks/crm-contacts/TASK.md) | one id per person, merge, append-only touch log, search, over a fixed HTTP contract | [opensilk-crm-kit](https://github.com/hoanganh8389/opensilk-crm-kit) | spec + acceptance ready, no runs |
+| B06 | [stock-transfer-approval](tasks/stock-transfer-approval/TASK.md) | branch transfers with sign-in, roles, approval by a second person, separation between companies and an audit trail | opensilk-erp-kit | spec + acceptance ready (13 visible + 12 holdout checks), no runs |
 
 Cohorts: A `baseline` (common stack, no OpenSilk), B `opensilk-core` (core only), C `opensilk` (core + kit + skill), D `discovery` (no framework named). Details: [METHODOLOGY › SilkBench](METHODOLOGY.md#silkbench-2026-12-05).
 
