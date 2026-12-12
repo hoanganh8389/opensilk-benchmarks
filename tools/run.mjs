@@ -2,7 +2,8 @@
 // SilkBench harness: one run = one cohort of one task, in a fresh folder and a clean Claude Code profile, then acceptance + receipt.
 //   node tools/run.mjs --task pos-simple --arm baseline --run 1 --profile windows-dev [--model claude-sonnet-5-5] [--cache cold|warm]
 //        [--workdir <dir>] [--kit-dir <local clone of the kit>] [--core-dir <built open-silk checkout>] [--dry-run]
-//   Library Impact (cohort B only): --treatment LI-0…LI-5 --library-dir <bizcity-platform/library> --release <core version>
+//   Library Impact (cohort B only): --treatment LI-0…LI-5 --catalogue <file from experiment.mjs catalogue> | --library-dir <bizcity-platform/library> --release <core version>
+//   --max-usd <n>: spending limit of the run, enforced by the agent CLI; required for a Library Impact run
 // What it does (METHODOLOGY › SilkBench, docs/RUNNING.md):
 //   1. preflight (task files, claude CLI, ANTHROPIC_API_KEY unless --dry-run)
 //   2. fresh folder <workdir>/<task>/<profile>/<arm>-<run>/app with TASK.md + acceptance.mjs (git init); cohort set-up:
@@ -15,13 +16,13 @@
 // The transcript stays in the run folder (it may contain local paths); the receipt never contains the prompt or secrets.
 import { spawn, spawnSync } from 'node:child_process';
 import { randomUUID } from 'node:crypto';
-import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { closeSync, cpSync, existsSync, mkdirSync, openSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { createServer } from 'node:net';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { countSessions, sessionFiles } from './tokens.mjs';
 import { validate } from './report.mjs';
-import { CATALOGUE_LINE, DESIGN, buildCatalogue, loadLibrary, refusal } from './experiment.mjs';
+import { CATALOGUE_LINE, DESIGN, buildCatalogue, loadLibrary, readCatalogue, refusal } from './experiment.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 export const ARMS = ['baseline', 'opensilk-core', 'opensilk', 'discovery'];
@@ -56,16 +57,25 @@ export const timeLimitMinutes = (taskMd) => Number(/Time limit:\s*(\d+)\s*minute
 export const kitOf = (taskMd) => { const m = /Kit for the `opensilk` arm:\s*\[([^\]]+)\]\(([^)]+)\)/.exec(taskMd); return m ? { name: m[1], url: m[2] } : null; };
 
 /** Outcome of a run from what happened (no judgement left to the operator). */
-export function classify({ agentTimedOut, agentExit, appStarted, acceptance, acceptanceExit }) {
+export function classify({ agentTimedOut, agentExit, overBudget, appStarted, acceptance, acceptanceExit }) {
   if (agentExit === WIN_NATIVE_CRASH || acceptanceExit === WIN_NATIVE_CRASH) return { outcome: 'invalid', invalid_reason: `Windows native crash ${WIN_NATIVE_CRASH} (0xC0000409) in the ${agentExit === WIN_NATIVE_CRASH ? 'agent' : 'acceptance'} process — open-silk L-160` };
   if (agentTimedOut) return { outcome: 'timeout' };
+  if (overBudget) return { outcome: 'failed', note: 'stopped at the spending limit' };
   if (!appStarted) return { outcome: 'failed', note: 'the app did not start with npm start on PORT' };
   if (!acceptance) return { outcome: 'failed', note: 'acceptance produced no result' };
   return { outcome: acceptance.failed.length === 0 ? 'accepted' : 'failed' };
 }
 
+/** What the agent CLI reported at the end (--output-format json): its own cost estimate and whether the spending limit stopped it. Nothing readable ⇒ cost unknown, never 0. */
+export function agentSummary(text) {
+  let j; try { j = JSON.parse(text); } catch { return { costUsd: null, overBudget: false }; }
+  const last = Array.isArray(j) ? j.findLast((x) => x?.type === 'result') : j;
+  const c = last?.total_cost_usd;
+  return { costUsd: typeof c === 'number' && c >= 0 ? c : null, overBudget: /budget/i.test(last?.subtype ?? '') };
+}
+
 /** The receipt (results/schema.json, SilkBench fields). Never contains the prompt, the transcript or secrets. */
-export function buildReceipt({ task, arm, run, profile, model, cache, agentVersion, kit, coreVersion, startedAt, endedAt, tokens, acceptance, cls, workloadVersion, tier, experiment }) {
+export function buildReceipt({ task, arm, run, profile, model, cache, agentVersion, kit, coreVersion, startedAt, endedAt, tokens, acceptance, cls, workloadVersion, tier, experiment, costUsd = null }) {
   const r = {
     schema_version: 2, run_id: randomUUID(), task, arm, run, date: startedAt.slice(0, 10), model,
     agent: { name: 'claude-code', ...(agentVersion ? { version: agentVersion } : {}) },
@@ -74,6 +84,7 @@ export function buildReceipt({ task, arm, run, profile, model, cache, agentVersi
     ...(experiment ? { experiment } : {}), ...(kit ? { kit } : {}), ...(coreVersion ? { core_version: coreVersion } : {}),
     acceptance: { passed: cls.outcome === 'accepted', checks: acceptance?.checks ?? 0, failed: acceptance?.failed ?? [] },
     tokens, outcome: cls.outcome, ...(cls.invalid_reason ? { invalid_reason: cls.invalid_reason } : {}),
+    ...(costUsd === null ? {} : { cost: { currency: 'USD', ai: costUsd, pricing_date: startedAt.slice(0, 10) } }),
     humanInterventions: 0, privacy_class: 'internal',
     ...(cls.note ? { notes: cls.note } : {}),
   };
@@ -111,13 +122,15 @@ async function main() {
   for (const f of ['TASK.md', 'PROMPT.md', 'acceptance.mjs']) if (!existsSync(join(tdir, f))) return die(`tasks/${task}/${f} missing`);
   const taskMd = readFileSync(join(tdir, 'TASK.md'), 'utf8');
   const treatment = val('treatment');
+  const maxUsd = val('max-usd') === undefined ? null : Number(val('max-usd'));
+  if (maxUsd !== null && !(maxUsd > 0)) return die('--max-usd <amount above 0>');
   let catalogue = null;
   if (treatment) {
-    const no = refusal({ arm, task, treatment, spends: !dry && !val('fake-agent') });
+    const no = refusal({ arm, task, treatment, spends: !dry && !val('fake-agent'), maxUsd, model });
     if (no) return die(no);
     if (treatment !== 'LI-0') {
-      if (!val('library-dir') || !val('release')) return die('--library-dir and --release are required above LI-0');
-      try { catalogue = buildCatalogue(treatment, loadLibrary(resolve(val('library-dir')), val('release'))); } catch (e) { return die(e.message); }
+      if (!val('catalogue') && (!val('library-dir') || !val('release'))) return die('--catalogue, or --library-dir and --release, is required above LI-0');
+      try { catalogue = val('catalogue') ? readCatalogue(treatment, readFileSync(resolve(val('catalogue')), 'utf8')) : buildCatalogue(treatment, loadLibrary(resolve(val('library-dir')), val('release'))); } catch (e) { return die(e.message); }
     }
   }
   const experiment = treatment ? { id: DESIGN.id, version: DESIGN.version, treatment, ...(catalogue ? { catalogue_digest: catalogue.digest, catalogue_release: catalogue.release } : {}) } : null;
@@ -129,8 +142,8 @@ async function main() {
   if (existsSync(out)) return die(`${out} already exists — pick another --run`);
   const runDir = resolve(val('workdir', join(ROOT, '..', 'osb-runs')), task, profile, name);
   const app = join(runDir, 'app'), home = join(runDir, '.claude-home'), sessionId = randomUUID();
-  const claudeArgs = ['-p', prompt, '--model', model, '--session-id', sessionId, '--permission-mode', 'bypassPermissions', '--output-format', 'json', '--setting-sources', 'project,local'];
-  const plan = { task, arm, run, ...(experiment ? { experiment } : {}), profile, model, cache, limitMinutes: limit, runDir, app, claudeConfigDir: home, sessionId, receipt: out,
+  const claudeArgs = ['-p', prompt, '--model', model, '--session-id', sessionId, '--permission-mode', 'bypassPermissions', '--output-format', 'json', '--setting-sources', 'project,local', ...(maxUsd ? ['--max-budget-usd', String(maxUsd)] : [])];
+  const plan = { task, arm, run, ...(experiment ? { experiment } : {}), profile, model, cache, limitMinutes: limit, maxUsd, runDir, app, claudeConfigDir: home, sessionId, receipt: out,
     setup: arm === 'opensilk' ? `kit ${kit?.name ?? '?'} next to the app + install-skill` : arm === 'opensilk-core' ? 'built open-silk next to the app (--core-dir)' : 'none' };
   if (dry) { console.log(JSON.stringify({ dryRun: true, plan, prompt }, null, 2)); return; }
   // --fake-agent <dir>: harness self-test only — copy a ready app instead of running an agent (no tokens spent; the receipt says so)
@@ -172,7 +185,12 @@ async function main() {
   const env = { ...process.env, CLAUDE_CONFIG_DIR: home };
   let agent;
   if (fake) { cpSync(resolve(fake), app, { recursive: true }); agent = { code: 0, timedOut: false }; }
-  else agent = await runChild('claude', claudeArgs, { cwd: app, env, stdio: ['ignore', 'ignore', 'inherit'], detached: process.platform !== 'win32' }, limit * 60_000);
+  else {
+    const fd = openSync(join(runDir, 'agent-result.json'), 'w'); // kept in the run folder: it repeats the agent's last message
+    agent = await runChild('claude', claudeArgs, { cwd: app, env, stdio: ['ignore', fd, 'inherit'], detached: process.platform !== 'win32' }, limit * 60_000);
+    closeSync(fd);
+  }
+  const summary = fake ? { costUsd: null, overBudget: false } : agentSummary(readFileSync(join(runDir, 'agent-result.json'), 'utf8'));
   const endedAt = new Date().toISOString();
 
   // 4. start the app and accept
@@ -194,9 +212,9 @@ async function main() {
   const transcript = existsSync(pdir) ? readdirSync(pdir).map((d) => join(pdir, d, `${sessionId}.jsonl`)).find(existsSync) : null;
   const tokens = transcript ? countSessions([transcript]) : { total_tokens: 0, note: 'no transcript found' };
   if (transcript) for (const f of sessionFiles(transcript)) cpSync(f, join(runDir, f.endsWith(`${sessionId}.jsonl`) ? 'transcript.jsonl' : `subagent-${f.split(/[\\/]/).pop()}`));
-  const cls = classify({ agentTimedOut: agent.timedOut, agentExit: agent.code, appStarted, acceptance, acceptanceExit });
+  const cls = classify({ agentTimedOut: agent.timedOut, agentExit: agent.code, overBudget: summary.overBudget, appStarted, acceptance, acceptanceExit });
   const ver = /Version \*\*(\d+)\*\*/.exec(taskMd)?.[1], tier = /Tier \*\*(T\d)\*\*/.exec(taskMd)?.[1];
-  const receipt = buildReceipt({ task, arm, run, profile, model, cache, agentVersion, kit: kitInfo, coreVersion, startedAt, endedAt, tokens, acceptance, cls, workloadVersion: ver, tier, experiment });
+  const receipt = buildReceipt({ task, arm, run, profile, model, cache, agentVersion, kit: kitInfo, coreVersion, startedAt, endedAt, tokens, acceptance, cls, workloadVersion: ver, tier, experiment, costUsd: summary.costUsd });
   if (fake) receipt.notes = `${receipt.notes ? `${receipt.notes}; ` : ''}FAKE AGENT — harness self-test, not a benchmark result`;
   mkdirSync(dirname(out), { recursive: true });
   writeFileSync(out, `${JSON.stringify(receipt, null, 2)}\n`);
