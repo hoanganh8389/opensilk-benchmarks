@@ -1,12 +1,13 @@
 #!/usr/bin/env node
 // Library Impact (LI-0 … LI-5): an extra dimension on cohort B (`opensilk-core`). The SilkBench cohorts do not change.
 //   node tools/experiment.mjs check                                             # the design file is complete (npm test covers it)
-//   node tools/experiment.mjs plan --task <task> --seed <n> [--runs 5] [--json]  # randomised order, one slot per treatment and block
+//   node tools/experiment.mjs plan --task <task> --seed <n> [--runs 5] [--treatments LI-0,LI-1,LI-2] [--json]  # randomised order, one slot per treatment and block
 //   node tools/experiment.mjs layers --library-dir <bizcity-platform/library> --release <core version>   # which treatments have content today
+//   node tools/experiment.mjs catalogue --treatment <LI-n> --library-dir <dir> --release <core version> --out <file>   # the only library file the agent container gets
 //   node tools/experiment.mjs report [--json]                                   # what results/ says, per treatment
 // Nothing here starts an agent or spends tokens.
 import { createHash } from 'node:crypto';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { CHECKPOINT_RUNS, MIN_RUNS, loadResults, median, outcomeOf } from './report.mjs';
@@ -26,6 +27,7 @@ export function checkDesign(d = DESIGN) {
   if (d.arm !== 'opensilk-core') e.push('the experiment varies knowledge on cohort B only');
   if (d.runs_per_treatment.exploratory < MIN_RUNS || d.runs_per_treatment.checkpoint < CHECKPOINT_RUNS) e.push(`needs ≥ ${MIN_RUNS} exploratory and ≥ ${CHECKPOINT_RUNS} checkpoint runs`);
   for (const t of d.workloads) if (!existsSync(join(ROOT, 'tasks', t, 'acceptance.mjs'))) e.push(`unknown workload ${t}`);
+  if (d.locked && !(d.spend?.per_run_usd > 0 && d.spend.total_usd >= d.spend.per_run_usd && d.spend.treatments?.length && d.spend.model)) e.push('a locked design carries the approved spend: model, treatments, per_run_usd, total_usd');
   if (!d.locked && !d.blocked_by.length) e.push('an unlocked design says what it waits for');
   return e;
 }
@@ -69,6 +71,16 @@ export function buildCatalogue(treatment, { agentView, matrix }) {
   return { treatment, release: agentView.release, rows: rows.length, text, digest: `sha256:${createHash('sha256').update(text).digest('hex')}` };
 }
 
+/** A catalogue file: one header line, then exactly the text the agent gets. Built outside the container, so a run never sees the layers of another treatment. */
+export const catalogueFile = (c) => `${JSON.stringify({ schema: 'silkbench_catalogue@1', treatment: c.treatment, release: c.release, rows: c.rows, digest: c.digest })}\n${c.text}`;
+export function readCatalogue(treatment, file) {
+  const cut = file.indexOf('\n'); const head = JSON.parse(file.slice(0, cut)); const text = file.slice(cut + 1);
+  const digest = `sha256:${createHash('sha256').update(text).digest('hex')}`;
+  if (head.schema !== 'silkbench_catalogue@1' || head.treatment !== treatment) throw new Error(`this catalogue is for ${head.treatment}, not ${treatment}`);
+  if (head.digest !== digest) throw new Error('catalogue digest differs from its header');
+  return { treatment, release: head.release, rows: head.rows, text, digest };
+}
+
 export function loadLibrary(dir, release) {
   const read = (p) => JSON.parse(readFileSync(p, 'utf8'));
   const m = join(dir, '_impact', 'open-silk', `${release}.json`);
@@ -76,10 +88,13 @@ export function loadLibrary(dir, release) {
 }
 
 /** Why a treatment may not run, or null. An agent starts only on a locked design; a dry run and the fake agent spend nothing. */
-export function refusal({ arm, task, treatment, spends }, d = DESIGN) {
+export function refusal({ arm, task, treatment, spends, maxUsd = null, model = null }, d = DESIGN) {
   if (arm !== d.arm || !d.workloads.includes(task)) return `--treatment needs --arm ${d.arm} and one of: ${d.workloads.join(', ')}`;
   if (!d.treatments.some((t) => t.id === treatment)) return `--treatment ${d.treatments.map((t) => t.id).join(' | ')}`;
   if (spends && !d.locked) return `experiment ${d.id} is not locked: ${d.blocked_by.join('; ')}`;
+  if (spends && !(maxUsd > 0 && maxUsd <= (d.spend?.per_run_usd ?? 0))) return `--max-usd is required and may not exceed the approved ${d.spend?.per_run_usd ?? 0} USD per run`;
+  if (spends && !d.spend.treatments.includes(treatment)) return `${treatment} is not in the approved order (${d.spend.treatments.join(', ')})`;
+  if (spends && model !== d.spend.model) return `approved model is ${d.spend.model}`;
   return null;
 }
 
@@ -127,8 +142,8 @@ function main(argv) {
   }
   if (argv[0] === 'plan') {
     const task = val('task'); const seed = Number(val('seed', NaN));
-    if (!DESIGN.workloads.includes(task) || !Number.isInteger(seed)) { console.error(`usage: plan --task ${DESIGN.workloads.join('|')} --seed <integer> [--runs n]`); return 2; }
-    const p = makePlan({ task, seed, runs: Number(val('runs', DESIGN.runs_per_treatment.exploratory)) });
+    if (!DESIGN.workloads.includes(task) || !Number.isInteger(seed)) { console.error(`usage: plan --task ${DESIGN.workloads.join('|')} --seed <integer> [--runs n] [--treatments …]`); return 2; }
+    const p = makePlan({ task, seed, runs: Number(val('runs', DESIGN.runs_per_treatment.exploratory)), ...(val('treatments') ? { treatments: val('treatments').split(',') } : {}) });
     console.log(json ? JSON.stringify(p, null, 2) : p.slots.map((s) => `${String(s.slot).padStart(3)}  block ${s.block}  ${s.treatment} #${s.run}`).join('\n'));
     return 0;
   }
@@ -141,6 +156,13 @@ function main(argv) {
     }
     return 0;
   }
+  if (argv[0] === 'catalogue') {
+    const t = val('treatment'); const out = val('out');
+    if (!t || !out || !val('library-dir') || !val('release')) { console.error('usage: catalogue --treatment <LI-n> --library-dir <dir> --release <core version> --out <file>'); return 2; }
+    const c = buildCatalogue(t, loadLibrary(val('library-dir'), val('release')));
+    if (!c) { console.error(`${t} has no catalogue (control)`); return 2; }
+    writeFileSync(out, catalogueFile(c)); console.log(`${t} ${c.release}: ${c.rows} functions, ${c.digest}`); return 0;
+  }
   if (argv[0] === 'report') {
     const g = summarizeExperiment(loadResults());
     if (json) console.log(JSON.stringify(g, null, 2));
@@ -148,7 +170,7 @@ function main(argv) {
     else for (const x of g) { console.log(`${x.task} · ${x.model} · ${x.cache} · ${x.profile} · core ${x.core}`); console.table(x.rows); }
     return 0;
   }
-  console.error('commands: check | plan | layers | report'); return 2;
+  console.error('commands: check | plan | layers | catalogue | report'); return 2;
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) process.exitCode = main(process.argv.slice(2));

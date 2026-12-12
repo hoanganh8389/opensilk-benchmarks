@@ -1,8 +1,10 @@
 // Library Impact experiment: design, randomised plan, catalogue per treatment, receipts kept out of the cohorts, report. No agent, no tokens.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { CATALOGUE_LINE, DESIGN, buildCatalogue, checkDesign, makePlan, refusal, summarizeExperiment } from '../tools/experiment.mjs';
+import { createHash } from 'node:crypto';
+import { CATALOGUE_LINE, DESIGN, buildCatalogue, catalogueFile, readCatalogue, checkDesign, makePlan, refusal, summarizeExperiment } from '../tools/experiment.mjs';
 import { scoreboardActuals, summarize, validate } from '../tools/report.mjs';
+import { agentSummary, classify } from '../tools/run.mjs';
 
 const lib = {
   agentView: {
@@ -93,9 +95,34 @@ test('an agent may start only on a locked design; dry runs are always allowed', 
   const ask = { arm: 'opensilk-core', task: 'pos-to-ledger', treatment: 'LI-2' };
   assert.match(refusal({ ...ask, spends: true }), /not locked/);
   assert.equal(refusal({ ...ask, spends: false }), null);
-  assert.equal(refusal({ ...ask, spends: true }, { ...DESIGN, locked: true }), null);
+  const open = { ...DESIGN, locked: true, spend: { model: 'm', treatments: ['LI-0', ask.treatment], per_run_usd: 5, total_usd: 15 } };
+  const go = { ...ask, spends: true, maxUsd: 5, model: 'm' };
+  assert.equal(refusal(go, open), null);
+  assert.match(refusal({ ...go, maxUsd: null }, open), /max-usd is required/);
+  assert.match(refusal({ ...go, maxUsd: 5.01 }, open), /may not exceed/);
+  assert.match(refusal({ ...go, model: 'other' }, open), /approved model/);
+  assert.match(refusal({ ...go, treatment: 'LI-5' }, open), /not in the approved order/);
+  assert.match(refusal(go, { ...DESIGN, locked: true, spend: undefined }), /approved 0 USD/);
   assert.match(refusal({ ...ask, arm: 'opensilk', spends: false }), /opensilk-core/);
   assert.match(refusal({ ...ask, treatment: 'LI-9', spends: false }), /LI-0/);
 });
 
 test('the catalogue line names no function and no answer', () => assert.doesNotMatch(CATALOGUE_LINE, /@bizcity|import /));
+
+test('a catalogue file carries its own treatment and digest; a changed or wrong file is refused', () => {
+  const c = { treatment: 'LI-1', release: '1.0.0', rows: 1, text: '{"id":"a"}\n', digest: `sha256:${createHash('sha256').update('{"id":"a"}\n').digest('hex')}` };
+  const f = catalogueFile(c);
+  assert.deepEqual(readCatalogue('LI-1', f), c);
+  assert.throws(() => readCatalogue('LI-2', f), /for LI-1/);
+  assert.throws(() => readCatalogue('LI-1', f.replace('"a"}', '"b"}')), /digest/);
+});
+
+test('agent summary: cost and spending limit are read from the CLI result; nothing readable is unknown, not 0', () => {
+  assert.deepEqual(agentSummary('{"type":"result","subtype":"success","total_cost_usd":1.25}'), { costUsd: 1.25, overBudget: false });
+  assert.deepEqual(agentSummary('[{"type":"system"},{"type":"result","subtype":"error_max_budget_usd","total_cost_usd":5.1}]'), { costUsd: 5.1, overBudget: true });
+  assert.deepEqual(agentSummary(''), { costUsd: null, overBudget: false });
+});
+
+test('a run stopped at the spending limit is a failed run, even when the app passes', () => {
+  assert.deepEqual(classify({ agentTimedOut: false, agentExit: 1, overBudget: true, appStarted: true, acceptance: { failed: [] }, acceptanceExit: 0 }), { outcome: 'failed', note: 'stopped at the spending limit' });
+});
