@@ -24,8 +24,8 @@ const run = (treatment, i, tokens, over = {}) => ({
 
 test('the design is complete; locked means an approved spend, unlocked means a stated blocker', () => {
   assert.deepEqual(checkDesign(), []);
-  assert.ok(DESIGN.locked && DESIGN.spend.runs * DESIGN.spend.per_run_usd <= DESIGN.spend.total_usd);
-  assert.match(checkDesign({ ...DESIGN, spend: undefined }).join(), /approved spend/);
+  assert.equal(DESIGN.locked, false, 'order 1 is used up: the next run needs a new order');
+  assert.match(checkDesign({ ...DESIGN, locked: true, spend: undefined }).join(), /approved spend/);
   assert.ok(checkDesign({ ...DESIGN, arm: 'baseline' }).length, 'another cohort is refused');
   assert.ok(checkDesign({ ...DESIGN, runs_per_treatment: { exploratory: 3, checkpoint: 10 } }).length, 'too few runs is refused');
   assert.match(checkDesign({ ...DESIGN, locked: false, blocked_by: [] }).join(), /what it waits for/);

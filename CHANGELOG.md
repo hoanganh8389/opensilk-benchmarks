@@ -2,6 +2,7 @@
 
 ## 0.5.0 — 2026-12-12
 
+- First three Library Impact runs recorded (0.59 USD, all accepted). No app used a core API, so this workload cannot measure the library; the design is unlocked again ([order 1](experiments/ORDER-1.md)).
 - Library Impact design locked for one order of the project owner: three runs (LI-0, LI-1, LI-2) of `stock-transfer-in-transit`, at most 5 USD each and 15 USD in all. Anything beyond that order is refused.
 - Library Impact runs need an approved spend in the design (model, treatments, USD per run, USD in total). `--max-usd` is passed to the agent CLI, which stops at the limit; such a run is `failed`, not dropped.
 - The receipt records the cost reported by the agent CLI (`cost.ai`, USD). Not reported means unknown, never 0.

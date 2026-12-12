@@ -1,0 +1,58 @@
+{
+  "schema_version": 2,
+  "run_id": "21957d0f-26d1-4a23-b03b-9e5607a34d49",
+  "task": "stock-transfer-in-transit",
+  "arm": "opensilk-core",
+  "run": 1,
+  "date": "2026-12-12",
+  "model": "claude-sonnet-5-5",
+  "agent": {
+    "name": "claude-code",
+    "version": "2.1.333"
+  },
+  "workload_version": "1",
+  "tier": "T1",
+  "cache_mode": "cold",
+  "environment_profile": "linux-ref",
+  "started_at": "2026-12-12T10:37:45.459Z",
+  "ended_at": "2026-12-12T10:39:19.363Z",
+  "experiment": {
+    "id": "library-impact",
+    "version": 1,
+    "treatment": "LI-1",
+    "catalogue_digest": "sha256:3a7b3085719cd30517c5bc0f590e68a8d9ee62585739ccdfb6c6c19fb3ad72b3",
+    "catalogue_release": "0.8.0-beta.21"
+  },
+  "core_version": "0.8.0-beta.21",
+  "acceptance": {
+    "passed": true,
+    "checks": 12,
+    "failed": []
+  },
+  "tokens": {
+    "files": 1,
+    "responses": 12,
+    "subagentResponses": 0,
+    "toolCalls": 11,
+    "badLines": 0,
+    "models": {
+      "claude-sonnet-5-5": 12
+    },
+    "input_tokens": 24,
+    "output_tokens": 9398,
+    "cache_creation_input_tokens": 31239,
+    "cache_read_input_tokens": 378856,
+    "total_tokens": 419517,
+    "uncached_tokens": 40661,
+    "wallSeconds": 89
+  },
+  "outcome": "accepted",
+  "cost": {
+    "currency": "USD",
+    "ai": 0.21001109999999998,
+    "pricing_date": "2026-12-12"
+  },
+  "humanInterventions": 0,
+  "privacy_class": "internal",
+  "notes": "Core API used: none. The app borrows fastify, zod from the core's node_modules and writes everything else itself. Restart checked by hand: data kept. Another test suite ran on the same machine, so the wall time is approximate."
+}
