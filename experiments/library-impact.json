@@ -1,0 +1,31 @@
+{
+  "schema": "silkbench_experiment@1",
+  "id": "library-impact",
+  "version": 1,
+  "question": "How much does each layer of knowledge about the core help an agent build an accepted app: tokens, time, cost and accepted rate?",
+  "status": "design",
+  "locked": false,
+  "blocked_by": [
+    "owner order to run (budget, model and number of runs)",
+    "ANTHROPIC_API_KEY supplied by the owner",
+    "disposable container (linux-ref)"
+  ],
+  "arm": "opensilk-core",
+  "held_constant": ["core version", "task and acceptance version", "model id and effort", "agent version", "permissions", "database", "machine profile", "cache mode", "time limit", "network access"],
+  "treatments": [
+    { "id": "LI-0", "adds": null, "fields": [], "contrast": "control: the built core and its source, no catalogue" },
+    { "id": "LI-1", "adds": "inventory", "fields": ["id", "kind", "import", "signature"], "contrast": "finding functions" },
+    { "id": "LI-2", "adds": "semantic", "fields": ["summary", "role", "layer"], "contrast": "knowing what a function does" },
+    { "id": "LI-3", "adds": "usage", "fields": ["use_when", "avoid_when"], "contrast": "knowing when to use it and when not to" },
+    { "id": "LI-4", "adds": "examples", "fields": ["examples"], "contrast": "seeing examples that run" },
+    { "id": "LI-5", "adds": "verification", "fields": ["claims"], "contrast": "knowing what is proven and what is not" }
+  ],
+  "workloads": ["stock-transfer-in-transit", "pos-to-ledger", "inventory-lot-expiry"],
+  "runs_per_treatment": { "exploratory": 5, "checkpoint": 10 },
+  "stop_rule": "Run every slot of the plan once. A failed, timed-out or invalid run is recorded and keeps its slot; no extra run is added to reach a number of passes.",
+  "invalid_reasons": ["Windows native crash", "provider outage or rate limit", "catalogue digest differs from the plan", "the run read files of another run"],
+  "known_exposure": [
+    "Descriptions written in the core's source and type files can be read in every treatment, so LI-2 measures the structured catalogue, not the descriptions themselves.",
+    "Treatments are cumulative: the order is fixed and interactions between layers are not separated."
+  ]
+}

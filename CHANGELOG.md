@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.0 — 2026-12-12
+
+- Library Impact (METHODOLOGY › Library Impact): a treatment dimension LI-0 … LI-5 on cohort B, to measure which layer of knowledge about the core helps an agent. The cohorts A–E do not change and experiment runs never count for them. Design file, randomised plan, catalogue per treatment with its digest in the receipt, separate report. Design only: not locked, no run exists.
+
 ## Unreleased
 
 - Task B05 `stock-transfer-in-transit` (T1, erp kit): transfers between branches with goods in transit, idempotent ship, partial receipts, return, one accounting document per step. Acceptance (12 checks) opens with the numeric oracle of the PHASE-006 pilot (opensilk-pilot-dieu-chuyen); a reference implementation tests it, and a reference that ignores the idempotency key is caught.

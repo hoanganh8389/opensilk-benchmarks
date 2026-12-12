@@ -19,6 +19,7 @@ export const COHORTS = { baseline: 'A', 'opensilk-core': 'B', opensilk: 'C', dis
 const ARMS = Object.keys(COHORTS);
 const OUTCOMES = ['accepted', 'failed', 'timeout', 'invalid'];
 const TIERS = ['T0', 'T1', 'T2', 'T3', 'T4'];
+const TREATMENTS = ['LI-0', 'LI-1', 'LI-2', 'LI-3', 'LI-4', 'LI-5'];
 
 export function validate(r) {
   const errs = [];
@@ -33,6 +34,13 @@ export function validate(r) {
   if (r.tier != null && !TIERS.includes(r.tier)) errs.push(`tier must be ${TIERS.join(' | ')}`);
   if (r.cache_mode != null && !['cold', 'warm'].includes(r.cache_mode)) errs.push('cache_mode must be cold | warm');
   if (r.cost?.ai != null && !r.cost.pricing_date) errs.push('cost needs pricing_date (same pricing snapshot for both cohorts)');
+  if (r.experiment) {
+    const x = r.experiment;
+    if (x.id !== 'library-impact' || !Number.isInteger(x.version)) errs.push('experiment needs id library-impact and its version');
+    if (!TREATMENTS.includes(x.treatment)) errs.push(`experiment.treatment must be ${TREATMENTS.join(' | ')}`);
+    if (r.arm !== 'opensilk-core') errs.push('an experiment run uses cohort B (opensilk-core)');
+    if (x.treatment !== 'LI-0' && !/^sha256:[0-9a-f]{64}$/.test(x.catalogue_digest ?? '')) errs.push('experiment.catalogue_digest must name the catalogue the agent was given');
+  }
   return errs;
 }
 
@@ -49,6 +57,7 @@ export const median = (xs) => {
 export function summarize(results) {
   const groups = new Map();
   for (const r of results) {
+    if (r.experiment) continue; // Library Impact runs are read by tools/experiment.mjs, never mixed into a cohort
     const cache = r.cache_mode ?? 'unspecified';
     const key = `${r.task}|${r.model}|${cache}`;
     if (!groups.has(key)) groups.set(key, { task: r.task, model: r.model, cache, tier: r.tier ?? null, arms: Object.fromEntries(ARMS.map((a) => [a, []])) });

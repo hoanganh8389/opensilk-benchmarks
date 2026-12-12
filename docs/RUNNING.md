@@ -21,6 +21,18 @@ One run = one cohort of one task. `tools/run.mjs`:
 
 `--fake-agent <dir>` copies a ready app instead of running an agent: a harness self-test only, never a benchmark result (the receipt says so).
 
+### Library Impact
+
+```bash
+node tools/experiment.mjs check
+node tools/experiment.mjs layers --library-dir ../bizcity-platform/library --release <core version>   # which treatments have content today
+node tools/experiment.mjs plan --task stock-transfer-in-transit --seed 20261212
+npm run bench -- --task stock-transfer-in-transit --arm opensilk-core --treatment LI-2 --run 1 --profile linux-ref \
+  --core-dir ../open-silk --library-dir ../bizcity-platform/library --release <core version> --dry-run
+```
+
+Without `--dry-run` the harness stops until `experiments/library-impact.json` is locked.
+
 ## By hand
 
 One run = one arm of one task, in a fresh agent session. Repeat until each arm has at least 5 passing runs.
