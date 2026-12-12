@@ -99,6 +99,29 @@ On `windows-dev`, a run whose harness or app process dies with the Windows nativ
 
 Each workload gets an immutable spec version, fixtures without personal data, hidden / holdout checks, critical invariants, a time and token budget and expected side effects; a domain owner reviews the spec and the critical tests. No task is tuned for OpenSilk. Later: retail variants, multi-branch, procurement / AP, CRM, service booking, small manufacturing, cross-app agent workflows, upgrade / restore, and non-business or existing-stack tasks that check for false invocation.
 
+## Library Impact (design, 2026-12-12 — no run yet)
+
+The cohorts ask whether OpenSilk helps. This experiment asks **which layer of knowledge about the core helps**. It keeps cohort B (`opensilk-core`) and changes one thing: the catalogue the agent is given. Design and stop rule: [`experiments/library-impact.json`](experiments/library-impact.json).
+
+| Treatment | The agent also gets | The step measures |
+| --- | --- | --- |
+| LI-0 | nothing: the built core and its source | control |
+| LI-1 | LI-0 + function list with import and signature | finding functions |
+| LI-2 | LI-1 + description, role, layer | knowing what a function does |
+| LI-3 | LI-2 + when to use it, when not to | knowing when to use it |
+| LI-4 | LI-3 + examples that run | seeing it used |
+| LI-5 | LI-4 + what is proven and what is not | knowing how far to trust it |
+
+Rules on top of the baseline protocol:
+
+- The order is randomised in blocks (`node tools/experiment.mjs plan --task <task> --seed <n>`); the seed is recorded before the first run.
+- Every treatment from LI-1 up gets the same prompt line and the same file name. Only the content of the catalogue differs, and its `sha256` is in the receipt.
+- A treatment whose layer has no content is refused, not run. An empty layer would be reported as "this knowledge does not help".
+- The catalogue never carries test names, test files or expected values. The acceptance script stays the judge.
+- These runs never count for cohort B. They have their own report (`node tools/experiment.mjs report`).
+- A change is stated only with ≥ 5 accepted runs on both sides, and is `preliminary` below 10. Cost per accepted run includes failed and timed-out runs; with no accepted run it is undefined, not zero.
+- The harness refuses to start an agent until the design is locked.
+
 ## What this does not measure
 
 Code quality beyond the acceptance checks, long-term maintenance cost, and tasks outside what the kits cover. A kit that does not cover a requirement should lose on that task; we publish that too.

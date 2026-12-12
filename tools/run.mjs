@@ -2,6 +2,7 @@
 // SilkBench harness: one run = one cohort of one task, in a fresh folder and a clean Claude Code profile, then acceptance + receipt.
 //   node tools/run.mjs --task pos-simple --arm baseline --run 1 --profile windows-dev [--model claude-sonnet-5-5] [--cache cold|warm]
 //        [--workdir <dir>] [--kit-dir <local clone of the kit>] [--core-dir <built open-silk checkout>] [--dry-run]
+//   Library Impact (cohort B only): --treatment LI-0…LI-5 --library-dir <bizcity-platform/library> --release <core version>
 // What it does (METHODOLOGY › SilkBench, docs/RUNNING.md):
 //   1. preflight (task files, claude CLI, ANTHROPIC_API_KEY unless --dry-run)
 //   2. fresh folder <workdir>/<task>/<profile>/<arm>-<run>/app with TASK.md + acceptance.mjs (git init); cohort set-up:
@@ -20,6 +21,7 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { countSessions, sessionFiles } from './tokens.mjs';
 import { validate } from './report.mjs';
+import { CATALOGUE_LINE, DESIGN, buildCatalogue, loadLibrary, refusal } from './experiment.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 export const ARMS = ['baseline', 'opensilk-core', 'opensilk', 'discovery'];
@@ -63,13 +65,13 @@ export function classify({ agentTimedOut, agentExit, appStarted, acceptance, acc
 }
 
 /** The receipt (results/schema.json, SilkBench fields). Never contains the prompt, the transcript or secrets. */
-export function buildReceipt({ task, arm, run, profile, model, cache, agentVersion, kit, coreVersion, startedAt, endedAt, tokens, acceptance, cls, workloadVersion, tier }) {
+export function buildReceipt({ task, arm, run, profile, model, cache, agentVersion, kit, coreVersion, startedAt, endedAt, tokens, acceptance, cls, workloadVersion, tier, experiment }) {
   const r = {
     schema_version: 2, run_id: randomUUID(), task, arm, run, date: startedAt.slice(0, 10), model,
     agent: { name: 'claude-code', ...(agentVersion ? { version: agentVersion } : {}) },
     ...(workloadVersion ? { workload_version: workloadVersion } : {}), ...(tier ? { tier } : {}),
     cache_mode: cache, environment_profile: profile, started_at: startedAt, ended_at: endedAt,
-    ...(kit ? { kit } : {}), ...(coreVersion ? { core_version: coreVersion } : {}),
+    ...(experiment ? { experiment } : {}), ...(kit ? { kit } : {}), ...(coreVersion ? { core_version: coreVersion } : {}),
     acceptance: { passed: cls.outcome === 'accepted', checks: acceptance?.checks ?? 0, failed: acceptance?.failed ?? [] },
     tokens, outcome: cls.outcome, ...(cls.invalid_reason ? { invalid_reason: cls.invalid_reason } : {}),
     humanInterventions: 0, privacy_class: 'internal',
@@ -108,15 +110,27 @@ async function main() {
   const tdir = join(ROOT, 'tasks', task);
   for (const f of ['TASK.md', 'PROMPT.md', 'acceptance.mjs']) if (!existsSync(join(tdir, f))) return die(`tasks/${task}/${f} missing`);
   const taskMd = readFileSync(join(tdir, 'TASK.md'), 'utf8');
-  const prompt = promptFor(readFileSync(join(tdir, 'PROMPT.md'), 'utf8').replace(/\r\n/g, '\n'), arm);
+  const treatment = val('treatment');
+  let catalogue = null;
+  if (treatment) {
+    const no = refusal({ arm, task, treatment, spends: !dry && !val('fake-agent') });
+    if (no) return die(no);
+    if (treatment !== 'LI-0') {
+      if (!val('library-dir') || !val('release')) return die('--library-dir and --release are required above LI-0');
+      try { catalogue = buildCatalogue(treatment, loadLibrary(resolve(val('library-dir')), val('release'))); } catch (e) { return die(e.message); }
+    }
+  }
+  const experiment = treatment ? { id: DESIGN.id, version: DESIGN.version, treatment, ...(catalogue ? { catalogue_digest: catalogue.digest, catalogue_release: catalogue.release } : {}) } : null;
+  const name = treatment ? `${arm}-${treatment}-${run}` : `${arm}-${run}`;
+  const prompt = promptFor(readFileSync(join(tdir, 'PROMPT.md'), 'utf8').replace(/\r\n/g, '\n'), arm) + (catalogue ? `\n${CATALOGUE_LINE}` : '');
   const limit = timeLimitMinutes(taskMd);
   const kit = kitOf(taskMd);
-  const out = join(resolve(val('results', join(ROOT, 'results'))), task, profile, `${arm}-${run}.json`);
+  const out = join(resolve(val('results', join(ROOT, 'results'))), task, profile, `${name}.json`);
   if (existsSync(out)) return die(`${out} already exists — pick another --run`);
-  const runDir = resolve(val('workdir', join(ROOT, '..', 'osb-runs')), task, profile, `${arm}-${run}`);
+  const runDir = resolve(val('workdir', join(ROOT, '..', 'osb-runs')), task, profile, name);
   const app = join(runDir, 'app'), home = join(runDir, '.claude-home'), sessionId = randomUUID();
   const claudeArgs = ['-p', prompt, '--model', model, '--session-id', sessionId, '--permission-mode', 'bypassPermissions', '--output-format', 'json', '--setting-sources', 'project,local'];
-  const plan = { task, arm, run, profile, model, cache, limitMinutes: limit, runDir, app, claudeConfigDir: home, sessionId, receipt: out,
+  const plan = { task, arm, run, ...(experiment ? { experiment } : {}), profile, model, cache, limitMinutes: limit, runDir, app, claudeConfigDir: home, sessionId, receipt: out,
     setup: arm === 'opensilk' ? `kit ${kit?.name ?? '?'} next to the app + install-skill` : arm === 'opensilk-core' ? 'built open-silk next to the app (--core-dir)' : 'none' };
   if (dry) { console.log(JSON.stringify({ dryRun: true, plan, prompt }, null, 2)); return; }
   // --fake-agent <dir>: harness self-test only — copy a ready app instead of running an agent (no tokens spent; the receipt says so)
@@ -144,6 +158,11 @@ async function main() {
     const cd = val('core-dir'); if (!cd) return die('--core-dir <built open-silk checkout> is required for opensilk-core');
     cpSync(resolve(cd), join(runDir, 'open-silk'), { recursive: true, filter: (p) => !/[\\/]\.git([\\/]|$)/.test(p) });
     coreVersion = JSON.parse(readFileSync(join(resolve(cd), 'packages', 'platform', 'package.json'), 'utf8')).version;
+  }
+
+  if (catalogue) {
+    if (catalogue.release !== coreVersion) return die(`catalogue of ${catalogue.release} with core ${coreVersion}: must be the same release`);
+    mkdirSync(join(runDir, 'library')); writeFileSync(join(runDir, 'library', 'catalogue.jsonl'), catalogue.text);
   }
 
   // 3. the agent
@@ -177,7 +196,7 @@ async function main() {
   if (transcript) for (const f of sessionFiles(transcript)) cpSync(f, join(runDir, f.endsWith(`${sessionId}.jsonl`) ? 'transcript.jsonl' : `subagent-${f.split(/[\\/]/).pop()}`));
   const cls = classify({ agentTimedOut: agent.timedOut, agentExit: agent.code, appStarted, acceptance, acceptanceExit });
   const ver = /Version \*\*(\d+)\*\*/.exec(taskMd)?.[1], tier = /Tier \*\*(T\d)\*\*/.exec(taskMd)?.[1];
-  const receipt = buildReceipt({ task, arm, run, profile, model, cache, agentVersion, kit: kitInfo, coreVersion, startedAt, endedAt, tokens, acceptance, cls, workloadVersion: ver, tier });
+  const receipt = buildReceipt({ task, arm, run, profile, model, cache, agentVersion, kit: kitInfo, coreVersion, startedAt, endedAt, tokens, acceptance, cls, workloadVersion: ver, tier, experiment });
   if (fake) receipt.notes = `${receipt.notes ? `${receipt.notes}; ` : ''}FAKE AGENT — harness self-test, not a benchmark result`;
   mkdirSync(dirname(out), { recursive: true });
   writeFileSync(out, `${JSON.stringify(receipt, null, 2)}\n`);

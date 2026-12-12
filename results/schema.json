@@ -228,6 +228,40 @@
         "public",
         "internal"
       ]
+    },
+    "experiment": {
+      "type": "object",
+      "description": "Library Impact dimension on cohort B (METHODOLOGY › Library Impact). These runs never count for a cohort.",
+      "required": [
+        "id",
+        "version",
+        "treatment"
+      ],
+      "properties": {
+        "id": {
+          "const": "library-impact"
+        },
+        "version": {
+          "type": "integer"
+        },
+        "treatment": {
+          "enum": [
+            "LI-0",
+            "LI-1",
+            "LI-2",
+            "LI-3",
+            "LI-4",
+            "LI-5"
+          ]
+        },
+        "catalogue_digest": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        },
+        "catalogue_release": {
+          "type": "string"
+        }
+      }
     }
   }
 }
