@@ -3,13 +3,19 @@
   "id": "library-impact",
   "version": 1,
   "question": "How much does each layer of knowledge about the core help an agent build an accepted app: tokens, time, cost and accepted rate?",
-  "status": "design",
-  "locked": false,
-  "blocked_by": [
-    "owner order to run (budget, model and number of runs)",
-    "ANTHROPIC_API_KEY supplied by the owner",
-    "disposable container (linux-ref)"
-  ],
+  "status": "running",
+  "locked": true,
+  "spend": {
+    "order": "2026-12-12, project owner: three runs to learn the real cost (block 1 of the plan); more runs need a new order",
+    "model": "claude-sonnet-5-5",
+    "treatments": ["LI-0", "LI-1", "LI-2"],
+    "task": "stock-transfer-in-transit",
+    "plan_seed": 20261212,
+    "runs": 3,
+    "per_run_usd": 5,
+    "total_usd": 15
+  },
+  "blocked_by": [],
   "arm": "opensilk-core",
   "held_constant": ["core version", "task and acceptance version", "model id and effort", "agent version", "permissions", "database", "machine profile", "cache mode", "time limit", "network access"],
   "treatments": [

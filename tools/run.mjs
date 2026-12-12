@@ -126,7 +126,7 @@ async function main() {
   if (maxUsd !== null && !(maxUsd > 0)) return die('--max-usd <amount above 0>');
   let catalogue = null;
   if (treatment) {
-    const no = refusal({ arm, task, treatment, spends: !dry && !val('fake-agent'), maxUsd, model });
+    const no = refusal({ arm, task, treatment, spends: !dry && !val('fake-agent'), maxUsd, model, run });
     if (no) return die(no);
     if (treatment !== 'LI-0') {
       if (!val('catalogue') && (!val('library-dir') || !val('release'))) return die('--catalogue, or --library-dir and --release, is required above LI-0');
