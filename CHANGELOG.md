@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.6.0 — 2026-12-12
+
+- New task B06 `stock-transfer-approval`: sign-in, roles, branch scope, approval by a second person, separation between companies, idempotency, audit trail. The app chooses its own paths and describes them in `api.json`.
+- Holdout checks (`holdout.mjs`): the same requirements, other cases, never available to the agent. `tools/verify.mjs` and `container/verify.sh` run them on a clean machine with a restart; an app that passes only the visible checks is not accepted.
+- The receipt records which functions an app imports from the core (`core_use`).
+
 ## 0.5.0 — 2026-12-12
 
 - First three Library Impact runs recorded (0.59 USD, all accepted). No app used a core API, so this workload cannot measure the library; the design is unlocked again ([order 1](experiments/ORDER-1.md)).

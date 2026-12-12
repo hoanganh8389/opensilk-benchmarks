@@ -96,6 +96,8 @@ On `windows-dev`, a run whose harness or app process dies with the Windows nativ
 | B02 | [inventory-lot-expiry](tasks/inventory-lot-expiry/TASK.md) | T1 | spec + acceptance ready (13 checks) |
 | B03 | [pos-to-ledger](tasks/pos-to-ledger/TASK.md) (accounting integration — not a full accounting build) | T2 | spec + acceptance ready (14 checks) |
 | B04 | [crm-contacts](tasks/crm-contacts/TASK.md) | T1 | spec + acceptance ready |
+| B05 | [stock-transfer-in-transit](tasks/stock-transfer-in-transit/TASK.md) | T1 | spec + acceptance ready (12 checks); 3 exploratory runs: the task does not need the core |
+| B06 | [stock-transfer-approval](tasks/stock-transfer-approval/TASK.md) | T2 | spec + acceptance ready (13 visible checks, 12 holdout checks), no runs |
 
 Each workload gets an immutable spec version, fixtures without personal data, hidden / holdout checks, critical invariants, a time and token budget and expected side effects; a domain owner reviews the spec and the critical tests. No task is tuned for OpenSilk. Later: retail variants, multi-branch, procurement / AP, CRM, service booking, small manufacturing, cross-app agent workflows, upgrade / restore, and non-business or existing-stack tasks that check for false invocation.
 
@@ -121,6 +123,10 @@ Rules on top of the baseline protocol:
 - These runs never count for cohort B. They have their own report (`node tools/experiment.mjs report`).
 - A change is stated only with ≥ 5 accepted runs on both sides, and is `preliminary` below 10. Cost per accepted run includes failed and timed-out runs; with no accepted run it is undefined, not zero.
 - The harness refuses to start an agent until the design is locked.
+- Every app is checked again after the run, on a clean machine without the API key: visible checks, holdout checks, restart (`container/verify.sh`). An app that passes only the visible checks is not accepted.
+- The receipt lists the functions the app takes from the core (`core_use`). A treatment can only act on runs that use the core, so this number is read first.
+
+B06 lets the app choose its paths and response shapes and describe them in `api.json`. A fixed HTTP contract, as in B01–B05, favours writing everything by hand: what a framework already serves cannot be used.
 
 ## What this does not measure
 

@@ -17,6 +17,8 @@ COPY --chown=node:node tools /opt/bench/tools
 COPY --chown=node:node experiments /opt/bench/experiments
 COPY --chown=node:node tasks /opt/bench/tasks
 COPY --chown=node:node results/schema.json /opt/bench/results/schema.json
-COPY container/entry.sh /entry.sh
+COPY container/entry.sh container/verify.sh /
+# the agent must not find the holdout checks
+RUN mkdir /root/holdout && cd /opt/bench/tasks && for f in */holdout.mjs; do mkdir -p "/root/holdout/$(dirname "$f")" && mv "$f" "/root/holdout/$f"; done && chmod 700 /root /root/holdout
 RUN mkdir -p /run-out /lab && chown node:node /run-out /lab
 ENTRYPOINT ["bash", "/entry.sh"]

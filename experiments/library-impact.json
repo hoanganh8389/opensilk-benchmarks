@@ -1,7 +1,7 @@
 {
   "schema": "silkbench_experiment@1",
   "id": "library-impact",
-  "version": 1,
+  "version": 2,
   "question": "How much does each layer of knowledge about the core help an agent build an accepted app: tokens, time, cost and accepted rate?",
   "status": "design",
   "locked": false,
@@ -16,7 +16,6 @@
     "total_usd": 15
   },
   "blocked_by": [
-    "a workload that cannot be accepted without what the core provides: in order 1 no run used a core API",
     "a new owner order (budget, model and number of runs)"
   ],
   "arm": "opensilk-core",
@@ -29,7 +28,7 @@
     { "id": "LI-4", "adds": "examples", "fields": ["examples"], "contrast": "seeing examples that run" },
     { "id": "LI-5", "adds": "verification", "fields": ["claims"], "contrast": "knowing what is proven and what is not" }
   ],
-  "workloads": ["stock-transfer-in-transit", "pos-to-ledger", "inventory-lot-expiry"],
+  "workloads": ["stock-transfer-approval", "stock-transfer-in-transit", "pos-to-ledger", "inventory-lot-expiry"],
   "runs_per_treatment": { "exploratory": 5, "checkpoint": 10 },
   "stop_rule": "Run every slot of the plan once. A failed, timed-out or invalid run is recorded and keeps its slot; no extra run is added to reach a number of passes.",
   "invalid_reasons": ["Windows native crash", "provider outage or rate limit", "catalogue digest differs from the plan", "the run read files of another run"],
