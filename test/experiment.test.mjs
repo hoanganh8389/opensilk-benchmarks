@@ -22,11 +22,11 @@ const run = (treatment, i, tokens, over = {}) => ({
   acceptance: { passed: true }, tokens: { total_tokens: tokens }, cost: { ai: 1, pricing_date: '2026-12-12' }, ...over,
 });
 
-test('the design is complete, is not locked and says what it waits for', () => {
+test('the design is complete; locked means an approved spend, unlocked means a stated blocker', () => {
   assert.deepEqual(checkDesign(), []);
-  assert.equal(DESIGN.locked, false);
-  assert.ok(checkDesign({ ...DESIGN, arm: 'baseline' }).length, 'another cohort is refused');
-  assert.ok(checkDesign({ ...DESIGN, runs_per_treatment: { exploratory: 3, checkpoint: 10 } }).length, 'too few runs is refused');
+  assert.ok(DESIGN.locked && DESIGN.spend.runs * DESIGN.spend.per_run_usd <= DESIGN.spend.total_usd);
+  assert.match(checkDesign({ ...DESIGN, spend: undefined }).join(), /approved spend/);
+  assert.match(checkDesign({ ...DESIGN, locked: false, blocked_by: [] }).join(), /what it waits for/);
 });
 
 test('plan: every block has each treatment once, the same seed gives the same order, another seed does not', () => {
@@ -93,14 +93,16 @@ test('report: no change is stated below five accepted runs; failures stay in the
 
 test('an agent may start only on a locked design; dry runs are always allowed', () => {
   const ask = { arm: 'opensilk-core', task: 'pos-to-ledger', treatment: 'LI-2' };
-  assert.match(refusal({ ...ask, spends: true }), /not locked/);
+  assert.match(refusal({ ...ask, spends: true }, { ...DESIGN, locked: false, blocked_by: ['x'] }), /not locked/);
   assert.equal(refusal({ ...ask, spends: false }), null);
-  const open = { ...DESIGN, locked: true, spend: { model: 'm', treatments: ['LI-0', ask.treatment], per_run_usd: 5, total_usd: 15 } };
+  const open = { ...DESIGN, locked: true, spend: { model: 'm', treatments: ['LI-0', ask.treatment], per_run_usd: 5, total_usd: 15, task: ask.task, runs: 2 } };
   const go = { ...ask, spends: true, maxUsd: 5, model: 'm' };
   assert.equal(refusal(go, open), null);
   assert.match(refusal({ ...go, maxUsd: null }, open), /max-usd is required/);
   assert.match(refusal({ ...go, maxUsd: 5.01 }, open), /may not exceed/);
   assert.match(refusal({ ...go, model: 'other' }, open), /approved model/);
+  assert.match(refusal({ ...go, run: 2 }, open), /needs a new order/);
+  assert.match(refusal({ ...go, task: 'inventory-lot-expiry' }, open), /needs a new order/);
   assert.match(refusal({ ...go, treatment: 'LI-5' }, open), /not in the approved order/);
   assert.match(refusal(go, { ...DESIGN, locked: true, spend: undefined }), /approved 0 USD/);
   assert.match(refusal({ ...ask, arm: 'opensilk', spends: false }), /opensilk-core/);

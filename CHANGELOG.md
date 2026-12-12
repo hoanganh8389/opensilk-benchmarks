@@ -2,6 +2,7 @@
 
 ## 0.5.0 — 2026-12-12
 
+- Library Impact design locked for one order of the project owner: three runs (LI-0, LI-1, LI-2) of `stock-transfer-in-transit`, at most 5 USD each and 15 USD in all. Anything beyond that order is refused.
 - Library Impact runs need an approved spend in the design (model, treatments, USD per run, USD in total). `--max-usd` is passed to the agent CLI, which stops at the limit; such a run is `failed`, not dropped.
 - The receipt records the cost reported by the agent CLI (`cost.ai`, USD). Not reported means unknown, never 0.
 - `experiment.mjs catalogue` writes the catalogue of one treatment to a file with its digest; the run container gets only that file, so it cannot read the layers of another treatment.

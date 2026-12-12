@@ -88,12 +88,13 @@ export function loadLibrary(dir, release) {
 }
 
 /** Why a treatment may not run, or null. An agent starts only on a locked design; a dry run and the fake agent spend nothing. */
-export function refusal({ arm, task, treatment, spends, maxUsd = null, model = null }, d = DESIGN) {
+export function refusal({ arm, task, treatment, spends, maxUsd = null, model = null, run = 1 }, d = DESIGN) {
   if (arm !== d.arm || !d.workloads.includes(task)) return `--treatment needs --arm ${d.arm} and one of: ${d.workloads.join(', ')}`;
   if (!d.treatments.some((t) => t.id === treatment)) return `--treatment ${d.treatments.map((t) => t.id).join(' | ')}`;
   if (spends && !d.locked) return `experiment ${d.id} is not locked: ${d.blocked_by.join('; ')}`;
   if (spends && !(maxUsd > 0 && maxUsd <= (d.spend?.per_run_usd ?? 0))) return `--max-usd is required and may not exceed the approved ${d.spend?.per_run_usd ?? 0} USD per run`;
   if (spends && !d.spend.treatments.includes(treatment)) return `${treatment} is not in the approved order (${d.spend.treatments.join(', ')})`;
+  if (spends && (task !== d.spend.task || !(run * d.spend.treatments.length <= d.spend.runs))) return `approved order: ${d.spend.runs} runs of ${d.spend.task} in all; run ${run} of ${task} needs a new order`;
   if (spends && model !== d.spend.model) return `approved model is ${d.spend.model}`;
   return null;
 }
