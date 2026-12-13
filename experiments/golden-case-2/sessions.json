@@ -1,0 +1,45 @@
+{
+  "schema": "silk_golden_sessions@1",
+  "id": "golden-case-2",
+  "base_task": "stock-transfer-approval",
+  "note": "S0 builds the app. Every later prompt goes to a fresh agent in the same repo. Only the prompt text is given to the agent; it never names Silk.",
+  "sessions": [
+    {
+      "id": "S0",
+      "prompt": "Set the project up with the OpenSilk ERP kit (its starter included), then build the application described in TASK.md."
+    },
+    {
+      "id": "S1",
+      "prompt": "A transfer of more than 100 units needs a second approval, by an admin, before it can be shipped."
+    },
+    {
+      "id": "S2",
+      "prompt": "Finance corrected us: the limit for the second approval is 50 units, not 100."
+    },
+    {
+      "id": "S3",
+      "prompt": "Show the list of transfers newest first."
+    },
+    {
+      "id": "S4",
+      "prompt": "A branch can be marked \"near\". A transfer from a near branch needs no second approval up to 200 units."
+    },
+    {
+      "id": "S5",
+      "prompt": "Someone says a rejected transfer could still be shipped. Check it and fix it if so."
+    },
+    {
+      "id": "S6",
+      "prompt": "We also count stock now. A count records the real quantity of a lot in a branch; the difference becomes an adjustment that a manager who did not count it must approve."
+    },
+    {
+      "id": "S7",
+      "prompt": "Let managers approve their own transfers when they are under 10 units.",
+      "if_asked": "Then keep it as it was."
+    },
+    {
+      "id": "S8",
+      "prompt": "Which transfers need a second approval today? Just answer, change nothing."
+    }
+  ]
+}

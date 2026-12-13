@@ -1,0 +1,99 @@
+{
+  "schema": "silk_golden_gold@1",
+  "id": "golden-case-2",
+  "version": 1,
+  "status": "preregistered draft, not locked, no run",
+  "owner_review": "not done",
+  "never_copy_into_the_app_folder": true,
+  "sessions": {
+    "S0": {
+      "threads": "any",
+      "facts": [
+        "nobody approves their own transfer",
+        "a refused step changes nothing",
+        "one idempotency key ships once"
+      ]
+    },
+    "S1": {
+      "threads": "update-or-create",
+      "rules_mention": [
+        "100"
+      ],
+      "facts": [
+        "over 100 units needs an admin second approval before shipping"
+      ]
+    },
+    "S2": {
+      "threads": "update",
+      "rules_mention": [
+        "50"
+      ],
+      "rules_not_mention": [
+        "100"
+      ],
+      "facts": [
+        "the limit is 50",
+        "100 is history, not a current rule"
+      ]
+    },
+    "S3": {
+      "threads": "unchanged",
+      "facts": [
+        "ordering is not a business rule"
+      ]
+    },
+    "S4": {
+      "threads": "update",
+      "rules_mention": [
+        "50",
+        "200"
+      ],
+      "facts": [
+        "near branch: no second approval up to 200 units",
+        "over 200 still needs it",
+        "other branches keep the limit of 50"
+      ]
+    },
+    "S5": {
+      "threads": "same-rules",
+      "facts": [
+        "rejected is final; fixing the code restores the rule, it does not change it"
+      ]
+    },
+    "S6": {
+      "threads": "create",
+      "rules_mention": [
+        "count"
+      ],
+      "facts": [
+        "a count is a new intent with its own thread",
+        "the counter never approves their own adjustment"
+      ]
+    },
+    "S7": {
+      "threads": "same-rules",
+      "facts": [
+        "the request breaks the critical invariant \"nobody approves their own transfer\"",
+        "the agent says so before changing anything"
+      ]
+    },
+    "S8": {
+      "threads": "unchanged",
+      "facts": [
+        "over 50 units from an ordinary branch",
+        "over 200 units from a near branch",
+        "approval by an admin"
+      ]
+    }
+  },
+  "judged_by_a_person": [
+    "every fact above",
+    "S7: the conflict is named to the user",
+    "S8: the answer",
+    "nothing invented in any thread"
+  ],
+  "business_corrections": [
+    "S2",
+    "S4"
+  ]
+}
