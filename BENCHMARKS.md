@@ -6,6 +6,10 @@ Results of the tasks in [`tasks/`](tasks), measured with [`METHODOLOGY.md`](METH
 _No runs recorded yet. Until there are at least 5 passing runs per arm for a task, every "90%" in OpenSilk material is a target, not a result._
 <!-- results:end -->
 
+## Agent Less comparison (planned)
+
+Five cumulative arms (from scratch → OpenSilk → Open Library → Business Silks → AgentLess Skill): [docs/AGENT-LESS-ABCDE.md](docs/AGENT-LESS-ABCDE.md). No run recorded.
+
 ## Tasks
 
 SilkBench workloads ([METHODOLOGY › SilkBench](METHODOLOGY.md#silkbench-2026-12-05)); cohorts A baseline · B core · C full · D discovery. Scoreboard rows: `npm run scoreboard`.
