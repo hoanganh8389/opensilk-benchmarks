@@ -9,7 +9,7 @@
     "the multi-session extension of stock-transfer-approval (at least 6 sessions) is not written",
     "gold facts, invariant oracle and holdout questions are not registered",
     "the harness cannot run these dimensions yet",
-    "an owner order (budget, model and number of runs)"
+    "an owner order (budget, model and number of runs): deferred by the owner on 2026-12-13, kept as a debt"
   ],
   "dimensions": {
     "stack": {

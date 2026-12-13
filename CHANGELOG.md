@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Golden Case 2 (design only, no run): `experiments/golden-case-2/` has one build session and eight business sessions for a fresh agent, answers written beforehand, and a grader for Silk Thread upkeep.
 - Less Rediscovery (design only, no run): `experiments/less-rediscovery.json` adds the stack dimension SL-0 … SL-3 and the context dimension SC-0 … SC-3 for Silk Threads. Cohorts A–E and LI-0 … LI-5 do not change.
 
 ## 0.6.0 — 2026-12-12
