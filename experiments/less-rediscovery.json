@@ -1,0 +1,107 @@
+{
+  "schema": "silkbench_experiment@1",
+  "id": "less-rediscovery",
+  "version": 1,
+  "question": "Over several sessions, does a Silk Thread lower the cost of an accepted business change and the time to a trusted result, without losing an invariant?",
+  "status": "design",
+  "locked": false,
+  "blocked_by": [
+    "the multi-session extension of stock-transfer-approval (at least 6 sessions) is not written",
+    "gold facts, invariant oracle and holdout questions are not registered",
+    "the harness cannot run these dimensions yet",
+    "an owner order (budget, model and number of runs)"
+  ],
+  "dimensions": {
+    "stack": {
+      "question": "What the agent builds on",
+      "levels": [
+        {
+          "id": "SL-0",
+          "adds": "general-purpose tools only"
+        },
+        {
+          "id": "SL-1",
+          "adds": "the core"
+        },
+        {
+          "id": "SL-2",
+          "adds": "the technical function library"
+        },
+        {
+          "id": "SL-3",
+          "adds": "Silk Threads"
+        }
+      ]
+    },
+    "context": {
+      "question": "How the agent learns business knowledge from earlier sessions",
+      "levels": [
+        {
+          "id": "SC-0",
+          "adds": "git, documents and search"
+        },
+        {
+          "id": "SC-1",
+          "adds": "a hand-over summary"
+        },
+        {
+          "id": "SC-2",
+          "adds": "progressive Silk retrieval"
+        },
+        {
+          "id": "SC-3",
+          "adds": "Native Silk: the agent also updates threads"
+        }
+      ]
+    }
+  },
+  "held_constant": [
+    "source knowledge",
+    "core version",
+    "task and acceptance version",
+    "model id and effort",
+    "agent version",
+    "permissions",
+    "database",
+    "machine profile",
+    "cache mode",
+    "time limit",
+    "network access"
+  ],
+  "workload_base": "stock-transfer-approval",
+  "session_changes": [
+    "a policy change",
+    "an exception",
+    "a regression fix",
+    "an upgrade",
+    "reuse in another repo",
+    "a stale thread",
+    "an irrelevant thread",
+    "two threads that conflict"
+  ],
+  "never_given_to_the_agent": [
+    "future session tasks",
+    "holdout answers"
+  ],
+  "runs_per_level": {
+    "exploratory": 5,
+    "checkpoint": 10
+  },
+  "cost_counts": [
+    "writing, reading, checking and updating threads",
+    "review",
+    "compute",
+    "failed, timed-out and invalid runs"
+  ],
+  "primary_measures": [
+    "net cost per accepted change",
+    "time to a trusted result"
+  ],
+  "guardrails": [
+    "critical invariant preservation",
+    "accepted rate",
+    "no critical regression"
+  ],
+  "stop_rule": "Run every slot of the plan once. A failed, timed-out or invalid run is recorded and keeps its slot; tests are never removed or weakened to save tokens.",
+  "decision_rule": "If SC-2 or SC-3 is not better than SC-1, Silk is made smaller or stays optional. The result is published either way."
+}

@@ -128,6 +128,19 @@ Rules on top of the baseline protocol:
 
 B06 lets the app choose its paths and response shapes and describe them in `api.json`. A fixed HTTP contract, as in B01–B05, favours writing everything by hand: what a framework already serves cannot be used.
 
+## Less Rediscovery (design, 2026-12-13 — no run, no result)
+
+<!-- [2026-12-13 07:50 PM Johnny Chu - Chu Hoàng Anh] MAT-11 — preregistration draft for Silk Threads; not locked -->
+
+A third question: **does writing down business knowledge once save work in later sessions?** Design: [`experiments/less-rediscovery.json`](experiments/less-rediscovery.json). It adds two dimensions; cohorts A–E and Library Impact LI-0 … LI-5 do not change.
+
+| Dimension | Levels |
+| --- | --- |
+| Stack | SL-0 general-purpose · SL-1 core · SL-2 core + technical library · SL-3 + Silk Threads |
+| Context | SC-0 git, documents, search · SC-1 + summary · SC-2 + progressive retrieval · SC-3 + Native Silk |
+
+Every level gets the same source knowledge. The measure is net cost per accepted change, including the cost of keeping the threads, with invariant preservation and accepted rate as guardrails. Until the workload, the gold facts and an owner order exist, **efficiency is not measured** and no reduction is claimed.
+
 ## What this does not measure
 
 Code quality beyond the acceptance checks, long-term maintenance cost, and tasks outside what the kits cover. A kit that does not cover a requirement should lose on that task; we publish that too.
