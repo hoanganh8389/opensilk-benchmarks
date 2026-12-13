@@ -13,7 +13,8 @@
   "intents": [
     "measure-ai-coding-cost",
     "reproducible-benchmark",
-    "compare-with-and-without-foundation"
+    "compare-with-and-without-foundation",
+    "less-rediscovery"
   ],
   "foundations": [
     {
