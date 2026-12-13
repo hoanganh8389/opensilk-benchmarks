@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Less Rediscovery (design only, no run): `experiments/less-rediscovery.json` adds the stack dimension SL-0 … SL-3 and the context dimension SC-0 … SC-3 for Silk Threads. Cohorts A–E and LI-0 … LI-5 do not change.
+
 ## 0.6.0 — 2026-12-12
 
 - New task B06 `stock-transfer-approval`: sign-in, roles, branch scope, approval by a second person, separation between companies, idempotency, audit trail. The app chooses its own paths and describes them in `api.json`.
