@@ -19,7 +19,7 @@ One app (workload `stock-transfer-approval`), one build session and eight short 
 | S8 | a question only | stay untouched |
 
 - [`sessions.json`](sessions.json): the prompts. Give the agent the prompt text only.
-- [`gold.json`](gold.json): the answers, written before any run. Keep them out of the app folder.
+- [`gold.json`](gold.json): the answers, written before any run and approved by the project owner on 2026-12-13. Keep them out of the app folder.
 - [`grade.mjs`](grade.mjs): checks thread upkeep by machine. It does **not** judge whether the text is right; a person reads that.
 
 Per session, commit the app before the prompt, run it, then:
@@ -30,4 +30,4 @@ node grade.mjs --repo <app> --session S2 --base <commit before S2> --silk-tool <
 
 Record tokens and time from the transcripts (`tools/tokens.mjs`), and how much of them went into the threads. A failed or invalid session keeps its slot.
 
-**Still missing before a run:** black-box checks for the new behaviour of S1, S4 and S6, a harness for chained sessions, a person's review of `gold.json`, and an owner budget.
+**Still missing before a run:** black-box checks for the new behaviour of S1, S4 and S6, a harness for chained sessions, and an owner budget.

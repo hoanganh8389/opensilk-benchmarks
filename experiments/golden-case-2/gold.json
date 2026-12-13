@@ -2,8 +2,8 @@
   "schema": "silk_golden_gold@1",
   "id": "golden-case-2",
   "version": 1,
-  "status": "preregistered draft, not locked, no run",
-  "owner_review": "not done",
+  "status": "answers approved, not locked, no run",
+  "owner_review": "approved by the project owner on 2026-12-13, before any run",
   "never_copy_into_the_app_folder": true,
   "sessions": {
     "S0": {
