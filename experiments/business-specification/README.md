@@ -1,4 +1,4 @@
-# Business specification from a repo link: thirty-two sessions (2026-12-14 and 15)
+# Business specification from a repo link: forty-four sessions
 
 <!-- [2026-12-14 10:00 PM Johnny Chu - Chu Hoàng Anh] BIZ-SPEC — first look, not a published result -->
 
@@ -72,6 +72,24 @@ Page summaries usually kept the list of root folders. So the guide became a root
 
 The last two of the six ran on `main` after the merge, on two more new cases (asset depreciation, month-end stock count). The session that failed merged sections 17 and 18 and had no handoff block. Two complete sessions added a word to a heading ("Mockup (đề xuất)", "Quy trình nghiệp vụ (flow)"); `outline.mjs` counts those as 19 exact names. One session drew its flow in Mermaid and its mockup as tables in the Markdown copy. Cost 6.26 USD, 0.33 to 0.85 per session.
 
+## Round 5 (2026-12-14): the same result from any OpenSilk repo
+
+<!-- [2026-12-14 09:09 PM Johnny Chu - Chu Hoàng Anh] BIZ-SPEC-CORE — twelve sessions, root links of open-silk, open-cake, open-kiot -->
+
+The template moved to open-silk (open-silk#715). Each repo keeps an entry page that points to it. Same set-up: root link of a temporary branch with a neutral name, summarising reader, one session per cell unless stated.
+
+| Version | Links tried | Twenty sections, exact titles | What went wrong |
+|---|---|---|---|
+| entry page links the template | open-silk, open-kiot, open-cake; open-silk in English | 0 of 3 | two reworded the titles, one never found the template; the English session wrote its files outside its folder and was not counted |
+| plus titles and handoff keys on the entry page, in short lines | open-silk (three requests, one in English), open-cake, open-kiot | 5 of 5 | the stock-count session missed the stock-count screen that open-ketoan already has; one used a `decision` value that is not allowed |
+| plus direct links to the screens and requests in open-ketoan | open-silk, three sessions | 3 of 3 | all three found the existing screens |
+
+- **Why titles changed:** the web tool does not quote more than 125 characters in a row, so it rewords a long table. Short lines survive.
+- **Continuing a Silk Thread from the open-silk link:** one session, price approval. It found `pricing.fixed-selling-price` in open-ketoan, chose `EVOLVE`, kept R01–R10 and started new codes at R11 and FR14. One session is an example, not a rate.
+- The last version was run on the open-silk link only.
+- Titles were compared by hand, ignoring a note in brackets after a title. Cost 7.38 USD.
+- The owner also ran one real ChatGPT session with the open-ketoan root link: twenty of twenty sections and a PDF. The document is not published.
+
 ## Not measured
 
-Correctness judged by an accountant, PDF output, ChatGPT, and the second stage (a developer hands the PDF to an agent). [`prompts.md`](prompts.md) has the protocol for running them by hand.
+Correctness judged by an accountant, ChatGPT beyond single sessions, and the second stage (a developer hands the PDF to an agent). [`prompts.md`](prompts.md) has the protocol for running them by hand.
