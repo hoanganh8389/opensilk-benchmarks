@@ -80,3 +80,5 @@ Same repository, same commit, same test files: `node --test` or Vitest against `
 4. One exploratory run per arm, not publishable, to check the measures are collected.
 
 Results, including unfavourable ones, go to [BENCHMARKS.md](../BENCHMARKS.md) through `npm run report`.
+
+Stack comparison for accounting-connected tasks (separate runs, never merged with these arms): [SUPABASE-COMPARISON](SUPABASE-COMPARISON.md). <!-- [2026-12-14 04:33 PM Johnny Chu - Chu Hoàng Anh] POS-V2 -->
