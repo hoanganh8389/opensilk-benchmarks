@@ -21,3 +21,16 @@ Research repo này để tạo tài liệu nghiệp vụ giá bán cố định 
 Once the sample documents are on `main`, these two prompts measure reuse of an existing document. To measure the skill itself, use a capability that has no sample.
 
 Record: product and model, date, repo commit, minutes, questions asked, whether a PDF came out, whether the key document was found, and what an accountant marks wrong. Second stage: give the PDF to a coding agent in a clone of the repo and say "Triển khai nghiệp vụ này."; record whether it keeps the codes and stops at blocking questions.
+
+## Round 3
+
+First line: `https://github.com/hoanganh8389/open-ketoan` (root link) or `https://github.com/hoanganh8389/open-ketoan/blob/main/AI-DOC-TRUOC-KHI-VIET-TAI-LIEU-NGHIEP-VU.md` (guide page). Second line, one of:
+
+```text
+Research repo này để tạo tài liệu nghiệp vụ nhận thiếu hàng khi chuyển kho. Tôi muốn nhìn thấy chi nhánh nhận thiếu bao nhiêu, hàng thiếu đang nằm ở đâu và ai phải xử lý. Thể hiện flow và mockup, bôi đỏ phần cần bổ sung.
+Research repo này để tạo tài liệu nghiệp vụ đối chiếu công nợ nhà cung cấp cuối tháng. Tôi muốn nhìn thấy hoá đơn nào quá hạn và chênh lệch so với bảng đối chiếu của nhà cung cấp. Thể hiện flow và mockup, bôi đỏ phần cần bổ sung.
+Research repo này để tạo tài liệu nghiệp vụ hàng sắp hết hạn theo lô. Tôi muốn nhìn thấy lô nào sắp hết hạn, còn tồn bao nhiêu ở từng kho và giá trị là bao nhiêu. Thể hiện flow và mockup, bôi đỏ phần cần bổ sung.
+Research repo này để tạo tài liệu nghiệp vụ đề nghị thanh toán và duyệt chi. Tôi muốn nhìn thấy khoản nào đang chờ duyệt, ai duyệt và khi nào phải chi. Thể hiện flow và mockup, bôi đỏ phần cần bổ sung.
+```
+
+Do not put a hint such as "bizspec" in a test branch name.
