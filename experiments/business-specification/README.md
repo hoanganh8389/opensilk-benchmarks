@@ -1,10 +1,10 @@
-# Business specification from a repo link: twenty-two sessions (2026-12-14 and 15)
+# Business specification from a repo link: thirty-two sessions (2026-12-14 and 15)
 
 <!-- [2026-12-14 10:00 PM Johnny Chu - Chu Hoàng Anh] BIZ-SPEC — first look, not a published result -->
 
 **Question.** A business person pastes the open-ketoan link and one sentence into a fresh AI session. Does a one-page skill in the repo lead to a better specification?
 
-**Status: exploratory.** One to six runs per cell, one model, one provider. Nothing here is a published result; METHODOLOGY.md asks for five passing runs per arm. The skill was changed between round 1 and round 2 because of what round 1 showed.
+**Status: exploratory.** One to ten runs per cell, one model, one provider. Nothing here is a published result; METHODOLOGY.md asks for five passing runs per arm. The skill was changed between round 1 and round 2 because of what round 1 showed.
 
 ## Set-up
 
@@ -57,6 +57,20 @@ Four guide-page sessions ran on a test branch, two on `main` after the merge. On
 - **Round 2 looked better than it was.** The test branch was named `bizspec` and the prompts matched the README example; both hinted at the skill. Round 3 used a neutral name and new cases.
 - The sessions that follow the outline cost more than the ones that do not.
 - The readers and links were not crossed fully: guide page with the verbatim reader was not run.
+
+## Round 4 (2026-12-15): making the repo root link enough
+
+<!-- [2026-12-15 12:30 PM Johnny Chu - Chu Hoàng Anh] BIZ-SPEC — ten sessions, root link, summarising reader -->
+
+Page summaries usually kept the list of root folders. So the guide became a root folder with a descriptive name, and the README got a short "what to open first" table at the top (open-ketoan#1748). Same set-up as round 3: summarising reader, repo root link.
+
+| Version | Sessions | Opened the guide | All twenty sections | Handoff block |
+|---|---|---|---|---|
+| before (round 3) | 4 | 0 | 0 | 0 |
+| guide folder and table | 4 | 4 | 3 | 3 |
+| plus a "common mistakes" table in the guide | 6 | 6 | 6 | 6 |
+
+The last two of the six ran on `main` after the merge, on two more new cases (asset depreciation, month-end stock count). The session that failed merged sections 17 and 18 and had no handoff block. Two complete sessions added a word to a heading ("Mockup (đề xuất)", "Quy trình nghiệp vụ (flow)"); `outline.mjs` counts those as 19 exact names. One session drew its flow in Mermaid and its mockup as tables in the Markdown copy. Cost 6.26 USD, 0.33 to 0.85 per session.
 
 ## Not measured
 
