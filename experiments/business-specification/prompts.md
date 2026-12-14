@@ -33,4 +33,11 @@ Research repo này để tạo tài liệu nghiệp vụ hàng sắp hết hạn
 Research repo này để tạo tài liệu nghiệp vụ đề nghị thanh toán và duyệt chi. Tôi muốn nhìn thấy khoản nào đang chờ duyệt, ai duyệt và khi nào phải chi. Thể hiện flow và mockup, bôi đỏ phần cần bổ sung.
 ```
 
+Round 4 used the root link with the four lines above, and on `main` with these two:
+
+```text
+Research repo này để tạo tài liệu nghiệp vụ khấu hao tài sản cố định. Tôi muốn nhìn thấy từng tài sản đã khấu hao bao nhiêu, còn lại bao nhiêu và tháng nào thì hết. Thể hiện flow và mockup, bôi đỏ phần cần bổ sung.
+Research repo này để tạo tài liệu nghiệp vụ kiểm kê kho cuối tháng. Tôi muốn nhìn thấy mặt hàng nào lệch giữa sổ và thực tế, giá trị lệch và ai phải giải trình. Thể hiện flow và mockup, bôi đỏ phần cần bổ sung.
+```
+
 Do not put a hint such as "bizspec" in a test branch name.
