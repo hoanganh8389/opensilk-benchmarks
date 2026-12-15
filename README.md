@@ -2,6 +2,23 @@
 
 **English** · [Tiếng Việt](README.vi.md)
 
+<!-- opensilk:campaign:start -->
+<p align="center"><a href="https://github.com/hoanganh8389/open-silk"><img src="https://raw.githubusercontent.com/hoanganh8389/opensilk-growth/main/brand/kill-saas-now.svg" alt="KILL SAAS NOW. 10 minutes. 90% already done. If you want. Built for ownership. Powered by reuse. Verified by evidence." width="720"></a></p>
+
+**KILL SAAS NOW. 10 minutes. 90% already done. If you want.** Built for ownership. Powered by reuse. Verified by evidence.
+
+**Kill one SaaS. Own your business.**
+
+- **Own your customers** — [Open Cake](https://github.com/hoanganh8389/open-cake).
+- **Own your sales** — [Open-Kiot](https://github.com/hoanganh8389/open-kiot) & [Open POS](https://github.com/hoanganh8389/open-pos).
+- **Own your numbers** — [Open-Kế toán](https://github.com/hoanganh8389/open-ketoan).
+- **Own your technology** — [OpenSilk](https://github.com/hoanganh8389/open-silk).
+
+**This repo: Prove It.**
+
+<sub>Kill means ending a subscription by choice, after you migrate, back up and accept the result. Keep your SaaS if it is the right choice.</sub>
+<!-- opensilk:campaign:end -->
+
 <!-- opensilk:value:start -->
 > **Agent Less. Build More.** Why pay AI to solve the same problem twice?
 >
@@ -192,23 +209,26 @@ Step by step, automated or by hand: [docs/RUNNING.md](docs/RUNNING.md). The harn
 <!-- opensilk:footer:start -->
 ---
 
-## [Clone Everything](https://github.com/hoanganh8389/clone-everything)
+## [KILL SAAS NOW](https://github.com/hoanganh8389/open-silk)
 
-**Start with 90% done** (design target).
+**10 minutes. 90% already done. If you want.**
 
-One Business Document. One App. 10 Minutes (target).
+Kill one SaaS. Own your business.
 
-- 90% of the foundation ready (target).
-- Focus on your unique business logic.
-- Build with trust.
-- Connect applications by design.
-- Own your code. Own your data.
+- **Own your customers** — [Open Cake](https://github.com/hoanganh8389/open-cake).
+- **Own your sales** — [Open-Kiot](https://github.com/hoanganh8389/open-kiot) & [Open POS](https://github.com/hoanganh8389/open-pos).
+- **Own your numbers** — [Open-Kế toán](https://github.com/hoanganh8389/open-ketoan).
+- **Own your technology** — [OpenSilk](https://github.com/hoanganh8389/open-silk).
+
+Start with 90% done. Aim for up to 90% fewer AI tokens.
+
+Tools of the campaign: [Clone Everything](https://github.com/hoanganh8389/clone-everything) · [Excel to Anything](https://github.com/hoanganh8389/excel-to-anything) · [Screenshot to Anything](https://github.com/hoanganh8389/screenshot-to-anything) · [HTML to Anything](https://github.com/hoanganh8389/html-to-anything) · [AgentLess](https://github.com/hoanganh8389/agentless-skill).
 
 **[Powered by OpenSilk](https://github.com/hoanganh8389/open-silk).**
 
 ⭐ [Star OpenSilk on GitHub](https://github.com/hoanganh8389/open-silk) · [Report an issue](https://github.com/hoanganh8389/opensilk-benchmarks/issues) — Built in the open by the OpenSilk maintainers.
 
-<sub>90% is our design target for the reusable foundation.</sub>
+<sub>Built for ownership. Powered by reuse. Verified by evidence.</sub>
 <!-- opensilk:footer:end -->
 
 <!-- opensilk:contact:start -->
