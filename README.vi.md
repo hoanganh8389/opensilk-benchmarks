@@ -13,7 +13,7 @@
 >
 > [Thử AgentLess Skill](https://github.com/hoanganh8389/agentless-skill#quick-start) · [OpenSilk](https://github.com/hoanganh8389/open-silk) · [Open Library](https://bizcity.vn/open-library/) · [Xem benchmark](https://github.com/hoanganh8389/opensilk-benchmarks/blob/main/BENCHMARKS.md)
 >
-> Framework mã nguồn mở để AI xây dựng phần mềm doanh nghiệp liên thông kế toán, kèm Open Neuralese, chuẩn mở (bản nháp) giúp agent AI tìm và dùng lại tri thức, năng lực nghiệp vụ. Sổ đúng. Dữ liệu của mình.
+> **OpenSilk — Framework Neuralese mã nguồn mở cho phần mềm doanh nghiệp liên thông kế toán do AI xây dựng.** Open Neuralese, chuẩn ngữ nghĩa mở giúp agent AI tìm và dùng lại tri thức, năng lực nghiệp vụ, hiện là bản nháp. Sổ đúng. Dữ liệu của mình.
 <!-- opensilk:value:end -->
 
 <!-- [2026-12-08 12:07 AM Johnny Chu - Chu Hoàng Anh] README-STANDARD — mục 1: mở đầu nói với anh em dev, không chú thích cạnh khẩu hiệu -->
