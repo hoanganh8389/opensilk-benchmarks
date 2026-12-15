@@ -1,0 +1,140 @@
+{
+  "schema": "silkbench_experiment@1",
+  "id": "open-neuralese",
+  "version": 1,
+  "_comment": "[2026-12-15 05:48 PM Johnny Chu - Chu Hoàng Anh] ON-POS — bizcity-platform PHASE-007 · 34 ON-07 and · 35 (MAT-15): compare existing Silk retrieval with Open Neuralese retrieval. Design only; no agent, no tokens.",
+  "question": "For the same business change, does retrieving business knowledge through Open Neuralese projections (budgeted, with trust status) beat the existing Silk retrieval (find + show) on cost per verified task, without losing business rules?",
+  "status": "design",
+  "locked": false,
+  "blocked_by": [
+    "an owner order (budget, model, number of runs): ON-07 is blocked on budget (owner decision Q-ON-2, 2026-12-15)",
+    "the harness does not record which knowledge assets a run retrieved (retrieval trace) or the context tokens spent on them",
+    "no labelled question set for Silk discovery yet (track ON-R)",
+    "a multi-rule workload whose acceptance checks name the Silk rules they test"
+  ],
+  "arm": "opensilk-core",
+  "workloads": [
+    "stock-transfer-approval"
+  ],
+  "treatments": [
+    {
+      "id": "ON-0",
+      "adds": "no Silk access: repository code, tests and docs only",
+      "access": []
+    },
+    {
+      "id": "ON-1",
+      "adds": "Silk files: silk.mjs find, then open the .silk.md file",
+      "access": [
+        "silk.mjs find",
+        "read .silk.md"
+      ]
+    },
+    {
+      "id": "ON-2",
+      "adds": "existing Silk retrieval: silk.mjs show at card / essence / context",
+      "access": [
+        "silk.mjs show"
+      ]
+    },
+    {
+      "id": "ON-3",
+      "adds": "Open Neuralese: silk.mjs project with a token budget, and Open Library /agent/silks",
+      "access": [
+        "silk.mjs project --budget",
+        "GET /agent/silks"
+      ]
+    }
+  ],
+  "key_comparison": [
+    "ON-2",
+    "ON-3"
+  ],
+  "retrieval_track": {
+    "id": "ON-R",
+    "question": "Without an agent: does the right asset come back for a business question, in Vietnamese and English?",
+    "needs": "a labelled question set (intent, expected Silk ids, language, ambiguous / no-match cases), frozen before scoring",
+    "measures": [
+      "Recall@5",
+      "Success@3",
+      "no-match precision"
+    ],
+    "cost": "no model tokens"
+  },
+  "measures": [
+    {
+      "id": "discovery-accuracy",
+      "owner_metric": "Discovery accuracy",
+      "counted_by": "track ON-R: expected asset in the top results; in agent runs, the first retrieved Silk id is one the acceptance checks name",
+      "tooling": "missing"
+    },
+    {
+      "id": "relevant-retrieval",
+      "owner_metric": "Relevant asset retrieval",
+      "counted_by": "retrieval trace: relevant assets retrieved / assets retrieved, relevance from the acceptance map",
+      "tooling": "missing"
+    },
+    {
+      "id": "context-tokens",
+      "owner_metric": "Context token consumption",
+      "counted_by": "tokens of retrieved knowledge entering the context (provider report on the tool results), plus the static estimate utf8_bytes/4 from neuralese-bench.mjs for reference",
+      "tooling": "partial"
+    },
+    {
+      "id": "total-tokens",
+      "owner_metric": "Total agent token consumption",
+      "counted_by": "tools/tokens.mjs over the transcript (input, output, cached)",
+      "tooling": "exists"
+    },
+    {
+      "id": "time-to-verified",
+      "owner_metric": "Time to verified completion",
+      "counted_by": "wall time until the acceptance suite passes (run.mjs)",
+      "tooling": "exists"
+    },
+    {
+      "id": "rule-preservation",
+      "owner_metric": "Business rule preservation",
+      "counted_by": "acceptance and holdout checks mapped to Silk rule ids; a rule lost = its check fails",
+      "tooling": "partial"
+    },
+    {
+      "id": "acceptance-pass-rate",
+      "owner_metric": "Acceptance test pass rate",
+      "counted_by": "acceptance.passed over all runs of a treatment, failed and timed-out runs included",
+      "tooling": "exists"
+    },
+    {
+      "id": "reuse-rate",
+      "owner_metric": "Reuse rate",
+      "counted_by": "Silk ids and library symbols retrieved and applied, checked against the diff / assets available for the task",
+      "tooling": "missing"
+    },
+    {
+      "id": "cost-per-verified-task",
+      "owner_metric": "Cost per verified task",
+      "counted_by": "total cost of all runs of a treatment (one pricing snapshot) / runs that passed acceptance",
+      "tooling": "exists"
+    }
+  ],
+  "held_constant": [
+    "task and acceptance version",
+    "model id and effort",
+    "agent version",
+    "core version",
+    "the Silk files and their commit",
+    "library manifest generation",
+    "permissions",
+    "machine profile",
+    "cache mode",
+    "time limit",
+    "network access"
+  ],
+  "runs_per_treatment": {
+    "exploratory": 5,
+    "checkpoint": 10
+  },
+  "stop_rule": "Run every slot of the plan once. A failed, timed-out or invalid run is recorded and keeps its slot.",
+  "decision_rule": "If ON-3 is not better than ON-2 on cost per verified task with no loss on rule preservation, Open Neuralese stays a structure and trust-status format and no saving is published. The result is published either way.",
+  "claims": "Until a locked design has run with at least 5 passing runs per treatment, every Open Neuralese saving, accuracy or superiority figure is UNKNOWN."
+}

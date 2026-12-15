@@ -10,6 +10,10 @@ _No runs recorded yet. Until there are at least 5 passing runs per arm for a tas
 
 Five cumulative arms (from scratch → OpenSilk → Open Library → Business Silks → AgentLess Skill): [docs/AGENT-LESS-ABCDE.md](docs/AGENT-LESS-ABCDE.md). No run recorded.
 
+## Open Neuralese comparison (planned) <!-- [2026-12-15 05:48 PM Johnny Chu - Chu Hoàng Anh] ON-POS -->
+
+Existing Silk retrieval (`silk.mjs show`, ON-2) against Open Neuralese retrieval (budgeted projection + Open Library, ON-3), with a no-model retrieval track (ON-R) for discovery accuracy: [experiments/open-neuralese.json](experiments/open-neuralese.json). Nine measures, each with how it is counted and whether the harness can count it today (4 exist, 2 partial, 3 missing). **Blocked:** no budget approved (bizcity-platform MAT-14 Q-ON-2); no run recorded. Every Open Neuralese saving, accuracy or superiority figure is UNKNOWN until this design is locked and run.
+
 ## Tasks
 
 SilkBench workloads ([METHODOLOGY › SilkBench](METHODOLOGY.md#silkbench-2026-12-05)); cohorts A baseline · B core · C full · D discovery. Scoreboard rows: `npm run scoreboard`.
