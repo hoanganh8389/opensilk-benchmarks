@@ -8,6 +8,7 @@
   "scripts": {
     "test": "node --test test/*.test.mjs",
     "tokens": "node tools/tokens.mjs",
+    "observe": "node tools/observe.mjs",
     "report": "node tools/report.mjs",
     "scoreboard": "node tools/report.mjs --scoreboard results/scoreboard-actuals.json",
     "bench": "node tools/run.mjs",
