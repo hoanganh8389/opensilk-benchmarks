@@ -1,0 +1,105 @@
+{
+  "schema": "silk_port_observation@1",
+  "kind": "observational",
+  "case": "open-kiot-port",
+  "target": "hoanganh8389/open-kiot",
+  "sources": [
+    "hoanganh8389/open-pos",
+    "hoanganh8389/open-ketoan",
+    "hoanganh8389/open-silk"
+  ],
+  "notice": "Quan sát việc thật, không phải lượt benchmark: không cohort, không đối chứng, không nêu mức giảm. Gán theo phiên — một phiên làm nhiều việc thì số là của cả phiên. Trước 2026-12-26 không còn transcript gán được cho việc port ⇒ UNKNOWN.",
+  "sessions": [
+    {
+      "session": "29a0c512-59ef-46f8-8129-63ba80d19a2a",
+      "attribution": "session",
+      "tasks": [
+        "R0",
+        "R0-MONEY",
+        "R0-2",
+        "SR"
+      ],
+      "prs": [
+        "hoanganh8389/open-kiot#52",
+        "hoanganh8389/open-kiot#53",
+        "hoanganh8389/open-kiot#54",
+        "hoanganh8389/open-kiot#55",
+        "hoanganh8389/open-kiot#56",
+        "hoanganh8389/open-kiot#57",
+        "hoanganh8389/open-pos#303",
+        "hoanganh8389/open-pos#304"
+      ],
+      "note": "Phiên R0: nghiên cứu OpenPOS → OpenKiot, nâng lõi 0.9.15, khớp tiền, giấy phép, spike pos-core, nghiên cứu thay thế liền mạch. Còn chạy lúc đo.",
+      "measured": {
+        "at": "2026-12-26T16:35:22Z",
+        "files": 11,
+        "first": "2026-12-26T14:08:35.725Z",
+        "last": "2026-12-26T16:35:05.208Z",
+        "responses": 757,
+        "subagent_responses": 504,
+        "tool_calls": 839,
+        "input_tokens": 5640,
+        "output_tokens": 712123,
+        "cache_creation_input_tokens": 5596747,
+        "cache_read_input_tokens": 269541513,
+        "total_tokens": 275856023,
+        "uncached_tokens": 6314510,
+        "wall_seconds": 8789,
+        "models": {
+          "claude-fable-5-1": 142,
+          "claude-opus-5-5": 610,
+          "<synthetic>": 5
+        },
+        "transcript_digest": "sha256:010ae5065c74848ac615574059b88b061d4579cb0007141ad9955d733a2d0c46"
+      }
+    },
+    {
+      "session": "9e04415f-edcf-4051-9fa1-4e3f3b59ecaa",
+      "attribution": "session",
+      "tasks": [
+        "UIS-1",
+        "G9",
+        "Q-R0-8"
+      ],
+      "prs": [
+        "hoanganh8389/bizcity-platform#318",
+        "hoanganh8389/open-pos#305",
+        "hoanganh8389/open-ba#15"
+      ],
+      "note": "Phiên hạ tầng kế thừa: sửa G9, retrofit bóng open-pos, scoreboard kế thừa, đo quan sát này. Còn chạy lúc đo.",
+      "measured": {
+        "at": "2026-12-26T16:35:23Z",
+        "files": 5,
+        "first": "2026-12-26T15:51:02.826Z",
+        "last": "2026-12-26T16:35:21.434Z",
+        "responses": 175,
+        "subagent_responses": 50,
+        "tool_calls": 197,
+        "input_tokens": 356,
+        "output_tokens": 148136,
+        "cache_creation_input_tokens": 639584,
+        "cache_read_input_tokens": 30562275,
+        "total_tokens": 31350351,
+        "uncached_tokens": 788076,
+        "wall_seconds": 2659,
+        "models": {
+          "claude-opus-5-5": 171,
+          "<synthetic>": 4
+        },
+        "transcript_digest": "sha256:9476e4747d96eced56f39d5edc92d12bac89777e7392c1cee1592f76b842215b"
+      }
+    }
+  ],
+  "totals": {
+    "responses": 932,
+    "subagent_responses": 554,
+    "tool_calls": 1036,
+    "input_tokens": 5996,
+    "output_tokens": 860259,
+    "cache_creation_input_tokens": 6236331,
+    "cache_read_input_tokens": 300103788,
+    "total_tokens": 307206374,
+    "uncached_tokens": 7102586,
+    "wall_seconds": 11448
+  }
+}

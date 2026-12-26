@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Observational measurement of real work (not a benchmark run, no reduction stated): `tools/observe.mjs` (`add` / `measure` / `check`) counts tokens and wall time per Claude Code session with `tools/tokens.mjs`, attribution per session; first case `observations/open-kiot-port.json` (OpenPOS → OpenKiot port, sessions from 2026-12-26; earlier work UNKNOWN). Not read by `report.mjs`. Guarded by `test/observe.test.mjs`. <!-- [2026-12-26 11:34 PM Johnny Chu - Chu Hoàng Anh] OBS-1 -->
 - Open Neuralese comparison (design only, no run, blocked on budget): `experiments/open-neuralese.json` — treatments ON-0 … ON-3 (key comparison: existing Silk retrieval against Neuralese retrieval), retrieval track ON-R, the nine owner metrics with counting rule and tooling state; guarded by `test/open-neuralese.test.mjs`. <!-- [2026-12-15 05:48 PM Johnny Chu - Chu Hoàng Anh] ON-POS -->
 - Business specification from a repo link (exploratory, forty-four sessions, not a published result): `experiments/business-specification/`.
 - Agent Less plan (2026-12-14, no run): `docs/AGENT-LESS-ABCDE.md` — arms A–E, measures, net-cost rule, longitudinal chain, forecast model with assumptions.
