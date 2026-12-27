@@ -18,7 +18,7 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 const TASK = /^[A-Za-z0-9][\w.-]{0,79}$/;
 const PR = /^[\w.-]+\/[\w.-]+#\d+$/;
-const SUM = ['responses', 'subagent_responses', 'tool_calls', 'input_tokens', 'output_tokens', 'cache_creation_input_tokens', 'cache_read_input_tokens', 'total_tokens', 'uncached_tokens', 'wall_seconds'];
+const SUM = ['responses', 'subagent_responses', 'tool_calls', 'input_tokens', 'output_tokens', 'cache_creation_input_tokens', 'cache_read_input_tokens', 'total_tokens', 'uncached_tokens', 'wall_seconds', 'active_seconds'];
 
 export const casePath = (name, root = ROOT) => join(root, 'observations', `${name}.json`);
 
@@ -32,24 +32,36 @@ export function findTranscript(session, root) {
   return null;
 }
 
+// [2026-12-27 10:43 AM Johnny Chu - Chu Hoàng Anh] OBS-1 — thời gian hoạt động: cộng khoảng giữa các bản ghi liên tiếp của transcript chính, bỏ quãng nghỉ > IDLE_GAP_S
+//   (wall_seconds = đầu tới cuối, gồm cả lúc người dùng vắng / qua đêm; không dùng làm "thời gian AI")
+export const IDLE_GAP_S = 900;
+export function activeSeconds(text, idle = IDLE_GAP_S) {
+  const ts = [];
+  for (const line of String(text).split('\n')) { const m = /"timestamp":"([^"]+)"/.exec(line); if (m) { const t = Date.parse(m[1]); if (!Number.isNaN(t)) ts.push(t); } }
+  ts.sort((a, b) => a - b);
+  let sum = 0; for (let i = 1; i < ts.length; i++) { const gap = (ts[i] - ts[i - 1]) / 1000; if (gap <= idle) sum += gap; }
+  return ts.length ? Math.round(sum) : null;
+}
+
 /** Đo một phiên: tổng của transcript chính + subagent; digest để biết lần đo sau có cùng dữ liệu không. */
 export function measureSession(file) {
   const files = sessionFiles(file);
   const acc = emptyTotals(); const h = createHash('sha256');
-  for (const f of files) { const t = readFileSync(f, 'utf8'); h.update(t); countText(t, acc); }
+  let active = null;
+  for (const f of files) { const t = readFileSync(f, 'utf8'); h.update(t); countText(t, acc); if (f === file) active = activeSeconds(t); }
   const first = acc.first, last = acc.last, r = finish(acc);
   return {
     files: files.length, first: first != null ? new Date(first).toISOString() : null, last: last != null ? new Date(last).toISOString() : null,
     responses: r.responses, subagent_responses: r.subagentResponses, tool_calls: r.toolCalls,
     input_tokens: r.input_tokens, output_tokens: r.output_tokens, cache_creation_input_tokens: r.cache_creation_input_tokens, cache_read_input_tokens: r.cache_read_input_tokens,
-    total_tokens: r.total_tokens, uncached_tokens: r.uncached_tokens, wall_seconds: r.wallSeconds, models: r.models, transcript_digest: `sha256:${h.digest('hex')}`,
+    total_tokens: r.total_tokens, uncached_tokens: r.uncached_tokens, wall_seconds: r.wallSeconds, active_seconds: active, idle_gap_seconds: IDLE_GAP_S, models: r.models, transcript_digest: `sha256:${h.digest('hex')}`,
   };
 }
 
 /** Tổng của các phiên đã đo; phiên chưa đo ⇒ tổng null (không cộng thiếu). */
 export function totals(sessions) {
   if (!sessions.length || sessions.some((s) => !s.measured)) return null;
-  return Object.fromEntries(SUM.map((k) => [k, sessions.reduce((a, s) => (a === null || s.measured[k] === null ? null : a + s.measured[k]), 0)]));
+  return Object.fromEntries(SUM.map((k) => [k, sessions.reduce((a, s) => (a === null || s.measured[k] == null ? null : a + s.measured[k]), 0)]));
 }
 
 export function checkCase(c) {
@@ -99,5 +111,5 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   let found = 0;
   for (const s of c.sessions) { const f = findTranscript(s.session, root); if (!f) continue; s.measured = { at: new Date().toISOString().replace(/\.\d+Z$/, 'Z'), ...measureSession(f) }; found++; }
   save(name, c);
-  console.log(`observe ${name}: đo ${found}/${c.sessions.length} phiên · tổng ${c.totals ? `${c.totals.total_tokens} token, ${c.totals.wall_seconds} s` : 'UNKNOWN (có phiên chưa đo)'}`);
+  console.log(`observe ${name}: đo ${found}/${c.sessions.length} phiên · tổng ${c.totals ? `${c.totals.total_tokens} token, hoạt động ${c.totals.active_seconds} s (đầu-cuối ${c.totals.wall_seconds} s)` : 'UNKNOWN (có phiên chưa đo)'}`);
 }
