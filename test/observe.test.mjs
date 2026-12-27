@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { activeSeconds, checkCase, findTranscript, measureSession, totals, IDLE_GAP_S, SCHEMA } from '../tools/observe.mjs';
+import { activeSeconds, checkCase, checkLanes, findTranscript, measureAgent, measureSession, totals, IDLE_GAP_S, SCHEMA } from '../tools/observe.mjs';
 
 const S1 = '11111111-1111-4111-8111-111111111111', S2 = '22222222-2222-4222-8222-222222222222';
 const line = (id, at, usage, extra = {}) => JSON.stringify({ type: 'assistant', timestamp: at, message: { id, model: 'm', usage, content: [{ type: 'tool_use' }] }, ...extra });
@@ -58,4 +58,22 @@ test('check: khuôn đúng ĐẠT; totals sửa tay, gán khác "session", phiê
 test('tệp quan sát thật trong repo qua check', () => {
   const c = JSON.parse(readFileSync(new URL('../observations/open-kiot-port.json', import.meta.url), 'utf8'));
   assert.deepEqual(checkCase(c), []);
+});
+
+// [2026-12-27 11:23 AM Johnny Chu - Chu Hoàng Anh] OBS-2 — lane là phần chia nhỏ của phiên: main + agent = tổng phiên, không cộng trùng vào totals
+test('đo từng lane: main và agent tách nhau, cộng lại đúng bằng phiên; agent không có ⇒ null', () => {
+  const r = root();
+  try {
+    const f = findTranscript(S1, r); const whole = measureSession(f), main = measureAgent(f, 'main'), x = measureAgent(f, 'x');
+    assert.equal(x.output_tokens, 30); assert.equal(main.total_tokens + x.total_tokens, whole.total_tokens); assert.equal(main.responses + x.responses, whole.responses);
+    assert.equal(measureAgent(f, 'khong-co'), null);
+  } finally { rmSync(r, { recursive: true, force: true }); }
+});
+
+test('check lane: đúng ⇒ sạch; vượt tổng phiên, agent trùng, pr sai dạng ⇒ lỗi', () => {
+  const l = { lane: 'lane1', agent: 'x', tasks: ['P3-2'], prs: ['o/r#1'], measured: { total_tokens: 5 } }; const s = { session: S1, measured: { total_tokens: 9 } };
+  assert.deepEqual(checkLanes(s), []); assert.deepEqual(checkLanes({ ...s, lanes: [l] }), []);
+  assert.ok(checkLanes({ ...s, lanes: [l, { ...l, agent: 'y' }] }).some((e) => /vượt tổng phiên/.test(e)));
+  assert.ok(checkLanes({ ...s, lanes: [l, l] }).some((e) => /trùng/.test(e)));
+  assert.ok(checkLanes({ ...s, lanes: [{ ...l, prs: ['71'] }] }).some((e) => /owner\/repo#n/.test(e)));
 });

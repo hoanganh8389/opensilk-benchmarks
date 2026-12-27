@@ -31,28 +31,28 @@
       ],
       "note": "Phiên R0: nghiên cứu OpenPOS → OpenKiot, nâng lõi 0.9.15, khớp tiền, giấy phép, spike pos-core, nghiên cứu thay thế liền mạch. Còn chạy lúc đo.",
       "measured": {
-        "at": "2026-12-27T03:45:49Z",
+        "at": "2026-12-27T04:24:15Z",
         "files": 17,
         "first": "2026-12-26T14:08:35.725Z",
-        "last": "2026-12-27T03:44:19.696Z",
-        "responses": 1448,
+        "last": "2026-12-27T04:14:06.361Z",
+        "responses": 1498,
         "subagent_responses": 836,
-        "tool_calls": 1537,
-        "input_tokens": 7056,
-        "output_tokens": 1308226,
-        "cache_creation_input_tokens": 10270141,
-        "cache_read_input_tokens": 517319415,
-        "total_tokens": 528904838,
-        "uncached_tokens": 11585423,
-        "wall_seconds": 48944,
-        "active_seconds": 12195,
+        "tool_calls": 1582,
+        "input_tokens": 7168,
+        "output_tokens": 1356269,
+        "cache_creation_input_tokens": 10354834,
+        "cache_read_input_tokens": 540773548,
+        "total_tokens": 552491819,
+        "uncached_tokens": 11718271,
+        "wall_seconds": 50731,
+        "active_seconds": 13982,
         "idle_gap_seconds": 900,
         "models": {
           "claude-fable-5-1": 142,
-          "claude-opus-5-5": 1301,
+          "claude-opus-5-5": 1351,
           "<synthetic>": 5
         },
-        "transcript_digest": "sha256:896d4bdb0df5a77db0d62edf6091f17d02f6bfa9f26d413a054288857ae47d63"
+        "transcript_digest": "sha256:33d307288be909a3592b18225755063ed58f28009a7a2a7c4519a24d4df11c38"
       }
     },
     {
@@ -84,41 +84,200 @@
       ],
       "note": "Phiên hạ tầng kế thừa: sửa G9, retrofit bóng open-pos, scoreboard kế thừa, đo quan sát này. Còn chạy lúc đo.",
       "measured": {
-        "at": "2026-12-27T03:45:50Z",
+        "at": "2026-12-27T04:24:16Z",
         "files": 8,
         "first": "2026-12-26T15:51:02.826Z",
-        "last": "2026-12-27T03:45:49.057Z",
-        "responses": 500,
+        "last": "2026-12-27T04:14:23.652Z",
+        "responses": 585,
         "subagent_responses": 131,
-        "tool_calls": 534,
-        "input_tokens": 1028,
-        "output_tokens": 363116,
-        "cache_creation_input_tokens": 1485105,
-        "cache_read_input_tokens": 87064246,
-        "total_tokens": 88913495,
-        "uncached_tokens": 1849249,
-        "wall_seconds": 42886,
-        "active_seconds": 8671,
+        "tool_calls": 617,
+        "input_tokens": 1200,
+        "output_tokens": 404630,
+        "cache_creation_input_tokens": 1578343,
+        "cache_read_input_tokens": 97891440,
+        "total_tokens": 99875613,
+        "uncached_tokens": 1984173,
+        "wall_seconds": 44601,
+        "active_seconds": 10386,
         "idle_gap_seconds": 900,
         "models": {
-          "claude-opus-5-5": 496,
+          "claude-opus-5-5": 581,
           "<synthetic>": 4
         },
-        "transcript_digest": "sha256:fd95d8ada8dd651b4c3b93cbbf35380bf57ac1404147508f0c54f5534f8f5293"
+        "transcript_digest": "sha256:fabff5496d7fd9c97b2601bd51a97a822b1358823bd488412e84fc4d72311ec0"
       }
+    },
+    {
+      "session": "74e4a0d6-5496-4905-9360-20ca580f7ac8",
+      "attribution": "session",
+      "tasks": [
+        "BA-LANE"
+      ],
+      "prs": [
+        "hoanganh8389/open-kiot#69",
+        "hoanganh8389/open-kiot#71"
+      ],
+      "note": "Phiên điều phối bốn lane; số từng lane ở lanes[]",
+      "measured": {
+        "at": "2026-12-27T04:24:17Z",
+        "files": 5,
+        "first": "2026-12-27T03:52:31.486Z",
+        "last": "2026-12-27T04:24:17.390Z",
+        "responses": 167,
+        "subagent_responses": 122,
+        "tool_calls": 343,
+        "input_tokens": 378,
+        "output_tokens": 409464,
+        "cache_creation_input_tokens": 2167133,
+        "cache_read_input_tokens": 31015261,
+        "total_tokens": 33592236,
+        "uncached_tokens": 2576975,
+        "wall_seconds": 1906,
+        "active_seconds": 1888,
+        "idle_gap_seconds": 900,
+        "models": {
+          "claude-opus-5-6": 167
+        },
+        "transcript_digest": "sha256:81b36a393d93bea6dc0b2f1353c31bdb56a1c3f3756568d8bd5a6853430887fd"
+      },
+      "lanes": [
+        {
+          "lane": "dieu-phoi",
+          "agent": "main",
+          "tasks": [
+            "BA-LANE"
+          ],
+          "prs": [],
+          "measured": {
+            "responses": 45,
+            "tool_calls": 78,
+            "input_tokens": 114,
+            "output_tokens": 61676,
+            "cache_creation_input_tokens": 247734,
+            "cache_read_input_tokens": 8070579,
+            "total_tokens": 8380103,
+            "uncached_tokens": 309524,
+            "wall_seconds": 1888,
+            "active_seconds": 1888,
+            "models": {
+              "claude-opus-5-6": 45
+            },
+            "transcript_digest": "sha256:820af63cfc9231ff535983ff61cdea28913d973d3be19802109f5937c8bd6802"
+          }
+        },
+        {
+          "lane": "lane1",
+          "agent": "ad0ffcd9d2f8b42a5",
+          "tasks": [
+            "P3-2"
+          ],
+          "prs": [],
+          "measured": {
+            "responses": 33,
+            "tool_calls": 71,
+            "input_tokens": 70,
+            "output_tokens": 138059,
+            "cache_creation_input_tokens": 584724,
+            "cache_read_input_tokens": 6045625,
+            "total_tokens": 6768478,
+            "uncached_tokens": 722853,
+            "wall_seconds": 1790,
+            "active_seconds": 1790,
+            "models": {
+              "claude-opus-5-6": 33
+            },
+            "transcript_digest": "sha256:9b38ed71dbd13e3190b4ba643cdd4ad0633678bdf4c327a519d9e38de7dc087d"
+          }
+        },
+        {
+          "lane": "lane2",
+          "agent": "a60aed9b9ab58a9ba",
+          "tasks": [
+            "L2-DOC",
+            "L2-NO"
+          ],
+          "prs": [
+            "hoanganh8389/open-kiot#71"
+          ],
+          "measured": {
+            "responses": 30,
+            "tool_calls": 69,
+            "input_tokens": 68,
+            "output_tokens": 87459,
+            "cache_creation_input_tokens": 442509,
+            "cache_read_input_tokens": 5899686,
+            "total_tokens": 6429722,
+            "uncached_tokens": 530036,
+            "wall_seconds": 1906,
+            "active_seconds": 1906,
+            "models": {
+              "claude-opus-5-6": 30
+            },
+            "transcript_digest": "sha256:2fea6d1190751a1a8d3dfe56680bc8d54d792da2e113c7904b950138eb638f9f"
+          }
+        },
+        {
+          "lane": "lane3",
+          "agent": "a5e686c98bc20cef2",
+          "tasks": [
+            "P4-1"
+          ],
+          "prs": [],
+          "measured": {
+            "responses": 40,
+            "tool_calls": 88,
+            "input_tokens": 88,
+            "output_tokens": 81298,
+            "cache_creation_input_tokens": 592054,
+            "cache_read_input_tokens": 7267112,
+            "total_tokens": 7940552,
+            "uncached_tokens": 673440,
+            "wall_seconds": 1890,
+            "active_seconds": 1890,
+            "models": {
+              "claude-opus-5-6": 40
+            },
+            "transcript_digest": "sha256:e77eac03220a070a9bb39252091428e62ebc4f6e6b3ae45d94c38bc309ca1aa1"
+          }
+        },
+        {
+          "lane": "lane4",
+          "agent": "a39aaa489ae2f9d7b",
+          "tasks": [
+            "L4-QUY"
+          ],
+          "prs": [],
+          "measured": {
+            "responses": 19,
+            "tool_calls": 37,
+            "input_tokens": 38,
+            "output_tokens": 40972,
+            "cache_creation_input_tokens": 300112,
+            "cache_read_input_tokens": 3732259,
+            "total_tokens": 4073381,
+            "uncached_tokens": 341122,
+            "wall_seconds": 546,
+            "active_seconds": 546,
+            "models": {
+              "claude-opus-5-6": 19
+            },
+            "transcript_digest": "sha256:4b017631f6389f50001c507022204124fcde091ff121865f5701d2e06601afb8"
+          }
+        }
+      ]
     }
   ],
   "totals": {
-    "responses": 1948,
-    "subagent_responses": 967,
-    "tool_calls": 2071,
-    "input_tokens": 8084,
-    "output_tokens": 1671342,
-    "cache_creation_input_tokens": 11755246,
-    "cache_read_input_tokens": 604383661,
-    "total_tokens": 617818333,
-    "uncached_tokens": 13434672,
-    "wall_seconds": 91830,
-    "active_seconds": 20866
+    "responses": 2250,
+    "subagent_responses": 1089,
+    "tool_calls": 2542,
+    "input_tokens": 8746,
+    "output_tokens": 2170363,
+    "cache_creation_input_tokens": 14100310,
+    "cache_read_input_tokens": 669680249,
+    "total_tokens": 685959668,
+    "uncached_tokens": 16279419,
+    "wall_seconds": 97238,
+    "active_seconds": 26256
   }
 }
