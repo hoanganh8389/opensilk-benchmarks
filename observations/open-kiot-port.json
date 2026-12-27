@@ -31,26 +31,28 @@
       ],
       "note": "Phiên R0: nghiên cứu OpenPOS → OpenKiot, nâng lõi 0.9.15, khớp tiền, giấy phép, spike pos-core, nghiên cứu thay thế liền mạch. Còn chạy lúc đo.",
       "measured": {
-        "at": "2026-12-27T03:42:40Z",
+        "at": "2026-12-27T03:45:49Z",
         "files": 17,
         "first": "2026-12-26T14:08:35.725Z",
-        "last": "2026-12-27T03:42:39.563Z",
-        "responses": 1434,
+        "last": "2026-12-27T03:44:19.696Z",
+        "responses": 1448,
         "subagent_responses": 836,
-        "tool_calls": 1523,
-        "input_tokens": 7028,
-        "output_tokens": 1300426,
-        "cache_creation_input_tokens": 10258554,
-        "cache_read_input_tokens": 511472499,
-        "total_tokens": 523038507,
-        "uncached_tokens": 11566008,
-        "wall_seconds": 48844,
+        "tool_calls": 1537,
+        "input_tokens": 7056,
+        "output_tokens": 1308226,
+        "cache_creation_input_tokens": 10270141,
+        "cache_read_input_tokens": 517319415,
+        "total_tokens": 528904838,
+        "uncached_tokens": 11585423,
+        "wall_seconds": 48944,
+        "active_seconds": 12195,
+        "idle_gap_seconds": 900,
         "models": {
           "claude-fable-5-1": 142,
-          "claude-opus-5-5": 1287,
+          "claude-opus-5-5": 1301,
           "<synthetic>": 5
         },
-        "transcript_digest": "sha256:6e9bca72bad0c4bbcd89543aad72b6dc93f2f8d0e4d834e60d5bc1cebc0c5eb9"
+        "transcript_digest": "sha256:896d4bdb0df5a77db0d62edf6091f17d02f6bfa9f26d413a054288857ae47d63"
       }
     },
     {
@@ -82,38 +84,41 @@
       ],
       "note": "Phiên hạ tầng kế thừa: sửa G9, retrofit bóng open-pos, scoreboard kế thừa, đo quan sát này. Còn chạy lúc đo.",
       "measured": {
-        "at": "2026-12-27T03:42:41Z",
+        "at": "2026-12-27T03:45:50Z",
         "files": 8,
         "first": "2026-12-26T15:51:02.826Z",
-        "last": "2026-12-27T03:42:39.230Z",
-        "responses": 484,
+        "last": "2026-12-27T03:45:49.057Z",
+        "responses": 500,
         "subagent_responses": 131,
-        "tool_calls": 518,
-        "input_tokens": 996,
-        "output_tokens": 357247,
-        "cache_creation_input_tokens": 1426325,
-        "cache_read_input_tokens": 84991775,
-        "total_tokens": 86776343,
-        "uncached_tokens": 1784568,
-        "wall_seconds": 42696,
+        "tool_calls": 534,
+        "input_tokens": 1028,
+        "output_tokens": 363116,
+        "cache_creation_input_tokens": 1485105,
+        "cache_read_input_tokens": 87064246,
+        "total_tokens": 88913495,
+        "uncached_tokens": 1849249,
+        "wall_seconds": 42886,
+        "active_seconds": 8671,
+        "idle_gap_seconds": 900,
         "models": {
-          "claude-opus-5-5": 480,
+          "claude-opus-5-5": 496,
           "<synthetic>": 4
         },
-        "transcript_digest": "sha256:92fc790e73524618d1cc16ae71376e755b102ef8c1bf8d4a6a744faecbbe548a"
+        "transcript_digest": "sha256:fd95d8ada8dd651b4c3b93cbbf35380bf57ac1404147508f0c54f5534f8f5293"
       }
     }
   ],
   "totals": {
-    "responses": 1918,
+    "responses": 1948,
     "subagent_responses": 967,
-    "tool_calls": 2041,
-    "input_tokens": 8024,
-    "output_tokens": 1657673,
-    "cache_creation_input_tokens": 11684879,
-    "cache_read_input_tokens": 596464274,
-    "total_tokens": 609814850,
-    "uncached_tokens": 13350576,
-    "wall_seconds": 91540
+    "tool_calls": 2071,
+    "input_tokens": 8084,
+    "output_tokens": 1671342,
+    "cache_creation_input_tokens": 11755246,
+    "cache_read_input_tokens": 604383661,
+    "total_tokens": 617818333,
+    "uncached_tokens": 13434672,
+    "wall_seconds": 91830,
+    "active_seconds": 20866
   }
 }

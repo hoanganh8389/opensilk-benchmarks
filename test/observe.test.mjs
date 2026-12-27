@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { checkCase, findTranscript, measureSession, totals, SCHEMA } from '../tools/observe.mjs';
+import { activeSeconds, checkCase, findTranscript, measureSession, totals, IDLE_GAP_S, SCHEMA } from '../tools/observe.mjs';
 
 const S1 = '11111111-1111-4111-8111-111111111111', S2 = '22222222-2222-4222-8222-222222222222';
 const line = (id, at, usage, extra = {}) => JSON.stringify({ type: 'assistant', timestamp: at, message: { id, model: 'm', usage, content: [{ type: 'tool_use' }] }, ...extra });
@@ -24,9 +24,16 @@ test('đo phiên từ transcript: gộp subagent, bỏ dòng trùng id, thời g
     const m = measureSession(f);
     assert.equal(m.files, 2); assert.equal(m.responses, 3); assert.equal(m.subagent_responses, 1);
     assert.equal(m.output_tokens, 60); assert.equal(m.total_tokens, 166); assert.equal(m.uncached_tokens, 66);
-    assert.equal(m.wall_seconds, 600); assert.match(m.transcript_digest, /^sha256:[0-9a-f]{64}$/);
+    assert.equal(m.wall_seconds, 600); assert.equal(m.active_seconds, 600); assert.equal(m.idle_gap_seconds, IDLE_GAP_S); assert.match(m.transcript_digest, /^sha256:[0-9a-f]{64}$/);
     assert.equal(findTranscript(S2, r), null);
   } finally { rmSync(r, { recursive: true, force: true }); }
+});
+
+test('thời gian hoạt động bỏ quãng nghỉ dài (qua đêm), không tính bản ghi không có dấu giờ', () => {
+  const t = [line('a', '2026-12-26T10:00:00Z', {}), line('b', '2026-12-26T10:14:00Z', {}), '{"type":"user"}', line('c', '2026-12-27T08:00:00Z', {}), line('d', '2026-12-27T08:01:30Z', {})].join('\n');
+  assert.equal(activeSeconds(t), 14 * 60 + 90);
+  assert.equal(activeSeconds(t, 60), 0);
+  assert.equal(activeSeconds('{"type":"user"}'), null);
 });
 
 test('tổng chỉ khi mọi phiên đã đo; phiên chưa đo ⇒ null, không cộng thiếu', () => {
@@ -38,7 +45,7 @@ test('tổng chỉ khi mọi phiên đã đo; phiên chưa đo ⇒ null, không 
 });
 
 test('check: khuôn đúng ĐẠT; totals sửa tay, gán khác "session", phiên trùng, kind khác ⇒ lỗi', () => {
-  const m = { responses: 1, subagent_responses: 0, tool_calls: 1, input_tokens: 1, output_tokens: 1, cache_creation_input_tokens: 0, cache_read_input_tokens: 0, total_tokens: 2, uncached_tokens: 2, wall_seconds: 5, transcript_digest: `sha256:${'a'.repeat(64)}` };
+  const m = { responses: 1, subagent_responses: 0, tool_calls: 1, input_tokens: 1, output_tokens: 1, cache_creation_input_tokens: 0, cache_read_input_tokens: 0, total_tokens: 2, uncached_tokens: 2, wall_seconds: 5, active_seconds: 5, transcript_digest: `sha256:${'a'.repeat(64)}` };
   const s = { session: S1, attribution: 'session', tasks: ['R0'], prs: ['o/r#1'], measured: m };
   assert.deepEqual(checkCase(base([s])), []);
   assert.ok(checkCase({ ...base([s]), totals: { ...totals([s]), total_tokens: 999 } }).some((e) => /totals/.test(e)));
