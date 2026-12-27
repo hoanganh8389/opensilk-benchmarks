@@ -1,6 +1,6 @@
 # Agent instructions — opensilk-benchmarks
 
-This repo produces the only numbers OpenSilk may quote. Integrity beats speed.
+This repo produces the only numbers Open Backend may quote. Integrity beats speed.
 
 - Never type token counts by hand. They come from `tools/tokens.mjs` over real transcripts.
 - Never edit `BENCHMARKS.md` inside the results markers; run `npm run report`.
