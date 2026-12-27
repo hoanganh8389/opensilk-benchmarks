@@ -31,26 +31,26 @@
       ],
       "note": "Phiên R0: nghiên cứu OpenPOS → OpenKiot, nâng lõi 0.9.15, khớp tiền, giấy phép, spike pos-core, nghiên cứu thay thế liền mạch. Còn chạy lúc đo.",
       "measured": {
-        "at": "2026-12-26T17:01:38Z",
-        "files": 12,
+        "at": "2026-12-27T03:42:40Z",
+        "files": 17,
         "first": "2026-12-26T14:08:35.725Z",
-        "last": "2026-12-26T17:01:36.239Z",
-        "responses": 908,
-        "subagent_responses": 544,
-        "tool_calls": 989,
-        "input_tokens": 5954,
-        "output_tokens": 805775,
-        "cache_creation_input_tokens": 6386328,
-        "cache_read_input_tokens": 322287962,
-        "total_tokens": 329486019,
-        "uncached_tokens": 7198057,
-        "wall_seconds": 10381,
+        "last": "2026-12-27T03:42:39.563Z",
+        "responses": 1434,
+        "subagent_responses": 836,
+        "tool_calls": 1523,
+        "input_tokens": 7028,
+        "output_tokens": 1300426,
+        "cache_creation_input_tokens": 10258554,
+        "cache_read_input_tokens": 511472499,
+        "total_tokens": 523038507,
+        "uncached_tokens": 11566008,
+        "wall_seconds": 48844,
         "models": {
           "claude-fable-5-1": 142,
-          "claude-opus-5-5": 761,
+          "claude-opus-5-5": 1287,
           "<synthetic>": 5
         },
-        "transcript_digest": "sha256:2e72b092e3981680220ce759e80cd40008c4c929926e839b8e31aa00c8cb5d11"
+        "transcript_digest": "sha256:6e9bca72bad0c4bbcd89543aad72b6dc93f2f8d0e4d834e60d5bc1cebc0c5eb9"
       }
     },
     {
@@ -60,48 +60,60 @@
         "UIS-1",
         "G9",
         "Q-R0-8",
-        "NIS-1"
+        "NIS-1",
+        "G10",
+        "G11",
+        "PW-0"
       ],
       "prs": [
         "hoanganh8389/bizcity-platform#318",
         "hoanganh8389/open-pos#305",
         "hoanganh8389/open-ba#15",
-        "hoanganh8389/open-ba#16"
+        "hoanganh8389/open-ba#16",
+        "hoanganh8389/bizcity-platform#320",
+        "hoanganh8389/bizcity-platform#321",
+        "hoanganh8389/open-silk#1017",
+        "hoanganh8389/open-silk#1018",
+        "hoanganh8389/open-kiot#65",
+        "hoanganh8389/open-ba#17",
+        "hoanganh8389/open-ba#18",
+        "hoanganh8389/open-ba#19",
+        "hoanganh8389/open-ba#20"
       ],
       "note": "Phiên hạ tầng kế thừa: sửa G9, retrofit bóng open-pos, scoreboard kế thừa, đo quan sát này. Còn chạy lúc đo.",
       "measured": {
-        "at": "2026-12-26T17:01:38Z",
-        "files": 5,
+        "at": "2026-12-27T03:42:41Z",
+        "files": 8,
         "first": "2026-12-26T15:51:02.826Z",
-        "last": "2026-12-26T17:01:36.307Z",
-        "responses": 260,
-        "subagent_responses": 50,
-        "tool_calls": 285,
-        "input_tokens": 536,
-        "output_tokens": 201825,
-        "cache_creation_input_tokens": 777621,
-        "cache_read_input_tokens": 42483254,
-        "total_tokens": 43463236,
-        "uncached_tokens": 979982,
-        "wall_seconds": 4233,
+        "last": "2026-12-27T03:42:39.230Z",
+        "responses": 484,
+        "subagent_responses": 131,
+        "tool_calls": 518,
+        "input_tokens": 996,
+        "output_tokens": 357247,
+        "cache_creation_input_tokens": 1426325,
+        "cache_read_input_tokens": 84991775,
+        "total_tokens": 86776343,
+        "uncached_tokens": 1784568,
+        "wall_seconds": 42696,
         "models": {
-          "claude-opus-5-5": 256,
+          "claude-opus-5-5": 480,
           "<synthetic>": 4
         },
-        "transcript_digest": "sha256:8ea106d2ae06cd6cf931c5d02ce6ec43765909ccbf7c8e87fc679063e175789b"
+        "transcript_digest": "sha256:92fc790e73524618d1cc16ae71376e755b102ef8c1bf8d4a6a744faecbbe548a"
       }
     }
   ],
   "totals": {
-    "responses": 1168,
-    "subagent_responses": 594,
-    "tool_calls": 1274,
-    "input_tokens": 6490,
-    "output_tokens": 1007600,
-    "cache_creation_input_tokens": 7163949,
-    "cache_read_input_tokens": 364771216,
-    "total_tokens": 372949255,
-    "uncached_tokens": 8178039,
-    "wall_seconds": 14614
+    "responses": 1918,
+    "subagent_responses": 967,
+    "tool_calls": 2041,
+    "input_tokens": 8024,
+    "output_tokens": 1657673,
+    "cache_creation_input_tokens": 11684879,
+    "cache_read_input_tokens": 596464274,
+    "total_tokens": 609814850,
+    "uncached_tokens": 13350576,
+    "wall_seconds": 91540
   }
 }
