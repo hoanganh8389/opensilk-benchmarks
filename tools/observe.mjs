@@ -4,6 +4,7 @@
 //   report.mjs và BENCHMARKS.md không đọc thư mục observations/. Gán theo PHIÊN: một phiên làm nhiều việc thì số là của cả phiên (attribution: session).
 //
 //   node tools/observe.mjs add <case> --session <uuid> --task <mã> [--task …] [--pr owner/repo#n …] [--note "<chữ>"] [--root <~/.claude/projects>]
+//   node tools/observe.mjs lane <case> --session <uuid> --lane <tên> --agent <id | main> [--task …] [--pr …]   # số riêng của một agent trong phiên; KHÔNG cộng vào totals
 //   node tools/observe.mjs measure <case> [--root <~/.claude/projects>]   # đo lại mọi phiên tìm thấy transcript trên máy này
 //   node tools/observe.mjs check <case>                                    # khuôn + tổng, không cần transcript (CI)
 import { createHash } from 'node:crypto';
@@ -58,6 +59,38 @@ export function measureSession(file) {
   };
 }
 
+// [2026-12-27 11:23 AM Johnny Chu - Chu Hoàng Anh] OBS-2 — nhiều lane trong một phiên: đo riêng transcript của từng agent. Đây là phần CHIA NHỎ của phiên (totals vẫn chỉ cộng phiên);
+//   'main' = transcript chính, không gồm agent. Phân theo mục đích (nghiên cứu / viết mã / kiểm thử) không có trong transcript ⇒ không ghi.
+export const AGENT = /^(main|[A-Za-z0-9_-]{1,64})$/;
+export function measureAgent(sessionFile, agent) {
+  const f = agent === 'main' ? sessionFile : join(sessionFile.replace(/\.jsonl$/, ''), 'subagents', `agent-${agent}.jsonl`);
+  if (!existsSync(f)) return null;
+  const text = readFileSync(f, 'utf8'); const r = finish(countText(text, emptyTotals()));
+  return {
+    responses: r.responses, tool_calls: r.toolCalls, input_tokens: r.input_tokens, output_tokens: r.output_tokens, cache_creation_input_tokens: r.cache_creation_input_tokens,
+    cache_read_input_tokens: r.cache_read_input_tokens, total_tokens: r.total_tokens, uncached_tokens: r.uncached_tokens, wall_seconds: r.wallSeconds, active_seconds: activeSeconds(text), models: r.models,
+    transcript_digest: `sha256:${createHash('sha256').update(text).digest('hex')}`,
+  };
+}
+
+/** Lỗi của phần lane trong một phiên: khuôn, trùng agent, tổng các lane không được vượt tổng phiên. */
+export function checkLanes(s) {
+  if (s.lanes === undefined) return [];
+  if (!Array.isArray(s.lanes)) return [`${s.session}: lanes phải là mảng`];
+  const e = []; const seen = new Set(); let sum = 0;
+  for (const l of s.lanes) {
+    const at = `${s.session} lane ${l.lane}`;
+    if (!TASK.test(String(l.lane))) e.push(`${at}: tên lane sai dạng`);
+    if (!AGENT.test(String(l.agent))) e.push(`${at}: agent sai dạng`);
+    if (seen.has(l.agent)) e.push(`${at}: agent trùng`); seen.add(l.agent);
+    if (!Array.isArray(l.tasks) || !l.tasks.every((t) => TASK.test(t))) e.push(`${at}: mã việc sai dạng`);
+    if (!Array.isArray(l.prs) || !l.prs.every((p) => PR.test(p))) e.push(`${at}: pr phải dạng owner/repo#n`);
+    if (l.measured) { if (!Number.isInteger(l.measured.total_tokens)) e.push(`${at}: thiếu total_tokens`); else sum += l.measured.total_tokens; }
+  }
+  if (s.measured && sum > s.measured.total_tokens) e.push(`${s.session}: tổng các lane ${sum} vượt tổng phiên ${s.measured.total_tokens}`);
+  return e;
+}
+
 /** Tổng của các phiên đã đo; phiên chưa đo ⇒ tổng null (không cộng thiếu). */
 export function totals(sessions) {
   if (!sessions.length || sessions.some((s) => !s.measured)) return null;
@@ -77,6 +110,7 @@ export function checkCase(c) {
     if (!Array.isArray(s.tasks) || !s.tasks.length || !s.tasks.every((t) => TASK.test(t))) e.push(`${s.session}: cần ít nhất một mã việc hợp lệ`);
     if (!Array.isArray(s.prs) || !s.prs.every((p) => PR.test(p))) e.push(`${s.session}: pr phải dạng owner/repo#n`);
     if (s.measured && !SUM.every((k) => s.measured[k] === null || Number.isInteger(s.measured[k]))) e.push(`${s.session}: số đo phải là số nguyên hoặc null`);
+    e.push(...checkLanes(s));
     if (s.measured && !/^sha256:[0-9a-f]{64}$/.test(String(s.measured.transcript_digest))) e.push(`${s.session}: thiếu transcript_digest`);
   }
   const want = totals(c.sessions);
@@ -92,7 +126,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   const many = (k) => argv.flatMap((a, i) => (a === k ? [argv[i + 1]] : []));
   const one = (k, d = null) => { const i = argv.indexOf(k); return i >= 0 ? argv[i + 1] : d; };
   const root = one('--root', join(homedir(), '.claude', 'projects'));
-  if (!['add', 'measure', 'check'].includes(cmd) || !name || !TASK.test(name)) { console.error('dùng: observe.mjs add|measure|check <case> …'); process.exit(2); }
+  if (!['add', 'lane', 'measure', 'check'].includes(cmd) || !name || !TASK.test(name)) { console.error('dùng: observe.mjs add|lane|measure|check <case> …'); process.exit(2); }
   const c = load(name);
   if (!c) { console.error(`không có ${casePath(name)}`); process.exit(1); }
   if (cmd === 'check') {
@@ -107,9 +141,16 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
     const s = c.sessions.find((x) => x.session === session) ?? (c.sessions.push({ session, attribution: 'session', tasks: [], prs: [], note: '', measured: null }), c.sessions.at(-1));
     s.tasks = [...new Set([...s.tasks, ...tasks])]; s.prs = [...new Set([...s.prs, ...prs])]; if (one('--note')) s.note = one('--note');
   }
+  if (cmd === 'lane') {
+    const s = c.sessions.find((x) => x.session === one('--session')); const lane = one('--lane'), agent = one('--agent');
+    if (!s || !TASK.test(String(lane)) || !AGENT.test(String(agent))) { console.error('cần --session đã add, --lane <tên>, --agent <id | main>'); process.exit(2); }
+    s.lanes ??= [];
+    const l = s.lanes.find((x) => x.agent === agent) ?? (s.lanes.push({ lane, agent, tasks: [], prs: [], measured: null }), s.lanes.at(-1));
+    l.lane = lane; l.tasks = [...new Set([...l.tasks, ...many('--task')])]; l.prs = [...new Set([...l.prs, ...many('--pr')])];
+  }
   // add và measure đều đo lại phiên có transcript trên máy này; không có ⇒ giữ số cũ (hoặc null)
   let found = 0;
-  for (const s of c.sessions) { const f = findTranscript(s.session, root); if (!f) continue; s.measured = { at: new Date().toISOString().replace(/\.\d+Z$/, 'Z'), ...measureSession(f) }; found++; }
+  for (const s of c.sessions) { const f = findTranscript(s.session, root); if (!f) continue; s.measured = { at: new Date().toISOString().replace(/\.\d+Z$/, 'Z'), ...measureSession(f) }; for (const l of s.lanes ?? []) l.measured = measureAgent(f, l.agent) ?? l.measured; found++; }
   save(name, c);
   console.log(`observe ${name}: đo ${found}/${c.sessions.length} phiên · tổng ${c.totals ? `${c.totals.total_tokens} token, hoạt động ${c.totals.active_seconds} s (đầu-cuối ${c.totals.wall_seconds} s)` : 'UNKNOWN (có phiên chưa đo)'}`);
 }
