@@ -1,4 +1,4 @@
-# OpenSilk Benchmarks
+# Open Backend Benchmarks
 
 **English** · [Tiếng Việt](README.vi.md)
 
@@ -12,7 +12,7 @@
 - **Own your customers** — [Open Cake](https://github.com/hoanganh8389/open-cake).
 - **Own your sales** — [Open-Kiot](https://github.com/hoanganh8389/open-kiot) & [Open POS](https://github.com/hoanganh8389/open-pos).
 - **Own your numbers** — [Open-Kế toán](https://github.com/hoanganh8389/open-ketoan).
-- **Own your technology** — [OpenSilk](https://github.com/hoanganh8389/open-silk).
+- **Own your technology** — [Open Backend](https://github.com/hoanganh8389/open-silk).
 
 **This repo: Prove It.**
 
@@ -24,19 +24,19 @@
 >
 > **Agent Less. Build More.** Why pay AI to solve the same problem twice?
 >
-> - **Less Rebuilding:** reuse the OpenSilk foundation.
+> - **Less Rebuilding:** reuse the Open Backend foundation.
 > - **Less Rewriting:** reuse capabilities from Open BA.
 > - **Less Rediscovery:** reuse business knowledge through Silk Threads.
 >
 > **This repo — Less Rediscovery:** evidence of what reuse saves, so you do not have to measure it from nothing.
 >
-> [Try AgentLess Skill](https://github.com/hoanganh8389/agentless-skill#quick-start) · [OpenSilk](https://github.com/hoanganh8389/open-silk) · [Open BA](https://bizcity.vn/open-library/) · [See the benchmarks](https://github.com/hoanganh8389/opensilk-benchmarks/blob/main/BENCHMARKS.md)
+> [Try AgentLess Skill](https://github.com/hoanganh8389/agentless-skill#quick-start) · [Open Backend](https://github.com/hoanganh8389/open-silk) · [Open BA](https://bizcity.vn/open-library/) · [See the benchmarks](https://github.com/hoanganh8389/opensilk-benchmarks/blob/main/BENCHMARKS.md)
 >
-> **OpenSilk — The open-source Neuralese framework for accumulating real-world business expertise for AI-built, accounting-connected software.** Open Neuralese, our open semantic standard for helping AI agents find and reuse business knowledge and capabilities, is a draft today. Correct books. Your own data.
+> **Open Backend — An open-source, self-hostable, experience-driven backend for developers and AI agents.** Open Neuralese, our open semantic standard for helping AI agents find and reuse business knowledge and capabilities, is a draft today. Correct books. Your own data.
 <!-- opensilk:value:end -->
 
 <!-- [2026-12-08 12:07 AM Johnny Chu - Chu Hoàng Anh] README-STANDARD — section 1: opening that talks to developers, no aside next to the slogan -->
-### AI coding token benchmark: the same business app, built from scratch and on OpenSilk.
+### AI coding token benchmark: the same business app, built from scratch and on Open Backend.
 
 You have heard "start with 90% done" from us. This repo is where you check it yourself. Same requirement, same model, same acceptance checks, different starting points; we measure time, tokens, cost and acceptance-test pass rate, and publish every run, including the ones that do not flatter us. You stay in control of the evidence: the harness runs on your machine, and `tools/tokens.mjs` works on your own Claude Code sessions today, so you can see where your tokens go before you trust anyone's numbers.
 
@@ -45,9 +45,9 @@ Every run is published in [BENCHMARKS.md](BENCHMARKS.md).
 <!-- [2026-12-08 12:07 AM Johnny Chu - Chu Hoàng Anh] README-STANDARD — section 2: the pain + Dual Trust two-axis table, real status -->
 ## The pain, and why Dual Trust
 
-AI can build a sales app very fast. But an app that runs is not necessarily correct about stock, debt, cost of goods and profit. So a benchmark that only counts tokens would reward the wrong thing: here a run counts only when its acceptance checks pass, and the tasks test exactly what OpenSilk's two standards are about.
+AI can build a sales app very fast. But an app that runs is not necessarily correct about stock, debt, cost of goods and profit. So a benchmark that only counts tokens would reward the wrong thing: here a run counts only when its acceptance checks pass, and the tasks test exactly what Open Backend's two standards are about.
 
-| Technical Trust — OpenSilk Core | Business Trust — Business Specs + Open-Kế Toán |
+| Technical Trust — Open Backend Core | Business Trust — Business Specs + Open-Kế Toán |
 | --- | --- |
 | Security | Business standards |
 | Data integrity | Correct stock figures |
@@ -67,7 +67,7 @@ Every check runs in the open: see each one on the [Trust Scoreboard](https://git
 
 These are the targets the runs will test: time to a first working version of the main workflow (real persistence, acceptance tests passing).
 
-| Software | From scratch (estimate) | OpenSilk, no skill (target) | OpenSilk + skill (target) |
+| Software | From scratch (estimate) | Open Backend, no skill (target) | Open Backend + skill (target) |
 | --- | --- | --- | --- |
 | Business accounting | 4–8 weeks | 1–2 weeks | 1–3 days |
 | Inventory management | 2–4 weeks | 3–5 days | 4–8 hours |
@@ -100,7 +100,7 @@ Targets for the first working version of the main workflow, "90% done" included.
 | AP01 · Repeat adoption | ≥ 35 % | ≥ 60 % |
 | AP03 · Verified cross-app agent task rate | ≥ 90 % | ≥ 98 % |
 
-<sub>D90 and D365 targets. Live status, evidence and all 59 metrics: [OpenSilk Agent Adoption Scoreboard](https://github.com/hoanganh8389/opensilk-growth/blob/main/reports/scoreboard.md) · strategy: [Bizcity Agent-Centric](https://github.com/hoanganh8389/bizcity-platform/blob/main/docs/strategy/BIZCITY-AGENT-CENTRIC-STRATEGY.md).</sub>
+<sub>D90 and D365 targets. Live status, evidence and all 59 metrics: [Open Backend Agent Adoption Scoreboard](https://github.com/hoanganh8389/opensilk-growth/blob/main/reports/scoreboard.md) · strategy: [Bizcity Agent-Centric](https://github.com/hoanganh8389/bizcity-platform/blob/main/docs/strategy/BIZCITY-AGENT-CENTRIC-STRATEGY.md).</sub>
 <!-- opensilk:scoreboard:end -->
 
 <!-- [2026-12-08 12:07 AM Johnny Chu - Chu Hoàng Anh] README-STANDARD — section 4: three commands that run today (package.json scripts verified) -->
@@ -158,7 +158,7 @@ Do not change the task, prompt or acceptance checks. Record results with tools/t
 ```
 
 <!-- opensilk:ecosystem:start -->
-## OpenSilk ecosystem
+## Open Backend ecosystem
 
 | Repo | Role | Reduces |
 | --- | --- | --- |
@@ -177,7 +177,7 @@ Do not change the task, prompt or acceptance checks. Record results with tools/t
 | [screenshot-to-anything](https://github.com/hoanganh8389/screenshot-to-anything) | Screenshots of rented software → your own app | Less Rebuilding |
 | [html-to-anything](https://github.com/hoanganh8389/html-to-anything) | A Claude artifact link → a web page that remembers and shares | Less Rewriting |
 | [vibe-to-production](https://github.com/hoanganh8389/vibe-to-production) | The app you built with AI → evidence it is ready for production | Less Rebuilding |
-| [agentless-skill](https://github.com/hoanganh8389/agentless-skill) | Decision skill: the simplest safe route first, OpenSilk only when needed (experimental) | — |
+| [agentless-skill](https://github.com/hoanganh8389/agentless-skill) | Decision skill: the simplest safe route first, Open Backend only when needed (experimental) | — |
 | [open-silk](https://github.com/hoanganh8389/open-silk) | Foundation for accounting-connected business software, the part you do not rebuild (`@bizcity/*`) | Less Rebuilding |
 | [open-ketoan](https://github.com/hoanganh8389/open-ketoan) | Accounting engine (Vietnam, double-entry ledger) | Less Rediscovery |
 | [open-cake](https://github.com/hoanganh8389/open-cake) | Customer framework (web CRM) | Less Rediscovery |
@@ -195,7 +195,7 @@ _More projects. More Silks. More experience to inherit._
 
 | | `baseline` (cohort A) | `opensilk` (cohort C) |
 | --- | --- | --- |
-| Start | empty project | empty project + the matching OpenSilk kit and its skill |
+| Start | empty project | empty project + the matching Open Backend kit and its skill |
 | Prompt | `tasks/<task>/PROMPT.md` | the same, plus one line pointing at the kit |
 | Done when | `acceptance.mjs` passes | `acceptance.mjs` passes |
 | Measured | tokens by class, wall time, tool calls, interventions | same |
@@ -222,15 +222,15 @@ Kill one SaaS. Own your business.
 - **Own your customers** — [Open Cake](https://github.com/hoanganh8389/open-cake).
 - **Own your sales** — [Open-Kiot](https://github.com/hoanganh8389/open-kiot) & [Open POS](https://github.com/hoanganh8389/open-pos).
 - **Own your numbers** — [Open-Kế toán](https://github.com/hoanganh8389/open-ketoan).
-- **Own your technology** — [OpenSilk](https://github.com/hoanganh8389/open-silk).
+- **Own your technology** — [Open Backend](https://github.com/hoanganh8389/open-silk).
 
 Start with 90% done. Aim for up to 90% fewer AI tokens.
 
 Tools of the campaign: [Clone Everything](https://github.com/hoanganh8389/clone-everything) · [Excel to Anything](https://github.com/hoanganh8389/excel-to-anything) · [Screenshot to Anything](https://github.com/hoanganh8389/screenshot-to-anything) · [HTML to Anything](https://github.com/hoanganh8389/html-to-anything) · [AgentLess](https://github.com/hoanganh8389/agentless-skill).
 
-**[Powered by OpenSilk](https://github.com/hoanganh8389/open-silk).**
+**[Powered by Open Backend](https://github.com/hoanganh8389/open-silk).**
 
-⭐ [Star OpenSilk on GitHub](https://github.com/hoanganh8389/open-silk) · [Report an issue](https://github.com/hoanganh8389/opensilk-benchmarks/issues) — Built in the open by the OpenSilk maintainers.
+⭐ [Star Open Backend on GitHub](https://github.com/hoanganh8389/open-silk) · [Report an issue](https://github.com/hoanganh8389/opensilk-benchmarks/issues) — Built in the open by the Open Backend maintainers.
 <!-- opensilk:footer:end -->
 
 <!-- opensilk:contact:start -->
